@@ -109,7 +109,11 @@ body.repaso .card.open .full,body.repaso .card.open .schema,body.repaso .card.op
 .sw.line{height:0;border:0;border-top:5px solid;margin-top:7px}
 .sw.arrow{height:0;border:0;border-top:3px solid;margin-top:7px;position:relative}
 .sw.ring{border-radius:50%;background:transparent;border:2px dashed}
-.pbar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;overflow-x:auto;scrollbar-width:none}.pbar::-webkit-scrollbar{display:none}.pbtn{flex:none;white-space:nowrap}
+.pbarwrap{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:4px;align-items:center}
+.pbar{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;overflow-x:auto;padding:2px 2px;scrollbar-width:none;scroll-behavior:smooth;flex:1;-webkit-overflow-scrolling:touch}
+.pbar::-webkit-scrollbar{display:none}.pbtn{flex:none;white-space:nowrap}
+.pnav{appearance:none;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 94%,transparent);color:var(--ink);font:800 1.2rem/1 "Atkinson Hyperlegible";cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pnav[hidden]{display:none}.pnav:focus-visible{outline:3px solid #5aa0ff;outline-offset:2px}
 .pbtn{appearance:none;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:99px;padding:5px 12px;font:800 .8rem "Atkinson Hyperlegible";cursor:pointer;min-height:34px}
 .pbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .landp{fill:var(--land);stroke:var(--bord);stroke-width:1.2px;transition:fill .4s}
@@ -184,7 +188,10 @@ body.repaso .card.open .full,body.repaso .card.open .schema,body.repaso .card.op
   .show-m{display:inline-flex}
   .icb{display:inline-flex}
   .hdr{padding:5px 10px;gap:8px;min-height:50px}
-  .hdr h1{font-size:.84rem;line-height:1.15;max-width:none;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hdr h1{font-size:.95rem;font-weight:700;line-height:1.2;max-width:none;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:0}
+  .mtag{display:none}
+  .pbarwrap{left:6px;right:6px;bottom:6px}
+  .pnav{width:32px;height:32px}
   .pill{padding:2px 9px;min-height:30px;font-size:.78rem}
   .tl{padding:0 8px;border-bottom:1px solid var(--line)}
   .tl svg{height:58px}
@@ -225,7 +232,7 @@ body.repaso .card.open .full,body.repaso .card.open .schema,body.repaso .card.op
   <nav class="nav"><button class="btn ico" id="prev" aria-label="Parte anterior"><span class="ar">←</span><span class="tx">Anterior</span></button><button class="btn ico" id="idxb" aria-label="Índice"><span class="ar">☰</span><span class="tx">Índice</span></button><span class="where" id="where"></span><button class="btn pri ico" id="next" aria-label="Parte siguiente"><span class="tx">Siguiente</span><span class="ar">→</span></button></nav>
   <aside class="maps" id="maps">
     <div class="mworld" id="mworld"><span class="mtag">Mundo</span></div>
-    <div class="mdet" id="mdet"><span class="mtag" id="mtag"></span><div class="pbar" id="pbar"></div></div>
+    <div class="mdet" id="mdet"><span class="mtag" id="mtag"></span><div class="pbarwrap"><button class="pnav" id="pprev" aria-label="Ver opciones anteriores" hidden>‹</button><div class="pbar" id="pbar"></div><button class="pnav" id="pnext" aria-label="Ver más opciones" hidden>›</button></div></div>
     <div class="mcap" id="mcap"></div>
     <div class="mleg" id="mleg"></div>
   </aside>
@@ -283,7 +290,7 @@ const ITEMS=[
  brief:['Tratado de Versalles, al acabar la Primera Guerra Mundial','Alemania pierde el 15 % de su territorio europeo','Pierde también sus colonias africanas'],
  full:`<p>Al finalizar la Primera Guerra Mundial, <b>Alemania</b> tuvo que firmar el <b>Tratado de Versalles</b>, por el que perdió el <b>15 %</b> de su territorio europeo y sus ${g('colonias','colonias')} africanas.</p>`,
  tl:[{k:'b',a:'pre0',b:'pre1',t:'Tras la 1.ª G. M.'}],
- map:{img:'m1',view:[4,0,74,100],loc:[45,24,14,14],cap:['Alemania en Europa central','El mapa del libro con los territorios alemanes. Las colonias africanas que perdió no aparecen aquí.']}},
+ map:{img:'m1',view:[4,0,74,100],loc:[45,24,14,14],cap:['Alemania en Europa central','Los territorios alemanes en Europa central. Las colonias africanas que perdió no aparecen aquí.']}},
 {type:'step',id:'italia-insat',sec:'1.1',secT:'',title:'Italia, vencedora pero descontenta',
  brief:['Italia estaba en el bando vencedor','No obtuvo los territorios que quería en el Mediterráneo','Alemania e Italia: sentimientos de revancha'],
  full:`<p><b>Italia</b>, pese a estar en el bando vencedor, tampoco quedó satisfecha con los acuerdos de paz, ya que no obtuvo los territorios que deseaba en el <b>Mediterráneo</b>.</p><p>Por ello, en ambos Estados surgieron <b>sentimientos de ${g('revancha','revancha')}</b>: las ganas de recuperar lo que consideraban injusto.</p>`,
@@ -310,7 +317,7 @@ const ITEMS=[
  brief:['Italia se centra en conquistar Etiopía','Y en ocupar Albania'],
  full:`<p><b>Italia</b> se centró en la conquista de <b>Etiopía</b> y la ocupación de <b>Albania</b>.</p>`,
  tl:[{k:'b',a:'1930',b:'1938',t:'Años 30'}],
- map:{img:'m3',view:[42,24,24,48],loc:[46,28,14,22],cap:['Italia: Etiopía y Albania','En morado, Italia y los territorios que anexionó, según el mapa del libro.']}},
+ map:{img:'m3',view:[42,24,24,48],loc:[46,28,14,22],cap:['Italia: Etiopía y Albania','En morado, Italia y los territorios que anexionó.']}},
 {type:'step',id:'japon-exp',sec:'1.3',secT:'',title:'Japón: potencia en el Lejano Oriente',
  brief:['Japón quiere ser la potencia dominante en el Lejano Oriente','Para ello ocupa parte de China'],
  full:`<p><b>Japón</b> quiso convertirse en la potencia ${g('hegemonica','hegemónica')} en el Lejano Oriente, para lo que ocupó <b>parte de China</b>.</p>`,
@@ -416,13 +423,25 @@ function setCaption(spec){
   $('#mcap').innerHTML=`<h3>${spec.cap[0]}</h3><p>${spec.cap[1]}</p>`;
   $('#mleg').style.display='none';
 }
+function pbarArrows(){
+  const bar=$('#pbar'),a=$('#pprev'),b=$('#pnext');
+  if(!bar||!a||!b)return;
+  const over=bar.scrollWidth-bar.clientWidth>6;
+  a.hidden=!over||bar.scrollLeft<=2;
+  b.hidden=!over||bar.scrollLeft>=bar.scrollWidth-bar.clientWidth-2;
+}
 function setPhases(spec){
   const bar=$('#pbar'); bar.innerHTML='';
-  if(!spec.phases)return;
-  spec.phases.forEach((p,i)=>{const b=h('button',{class:'pbtn','aria-pressed':String(i===spec.phases.length-1)},p.t);
-    b.onclick=()=>{[...bar.children].forEach(c=>c.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');setDetail(spec,i)};bar.appendChild(b)});
+  const a=$('#pprev'),b=$('#pnext');
+  if(!spec.phases){if(a)a.hidden=true;if(b)b.hidden=true;return}
+  const n=spec.phases.length, order=[n-1,...Array.from({length:n-1},(_,i)=>i)];
+  order.forEach((idx,pos)=>{const p=spec.phases[idx];
+    const btn=h('button',{class:'pbtn','aria-pressed':String(pos===0)},p.t);
+    btn.onclick=()=>{[...bar.children].forEach(c=>c.setAttribute('aria-pressed','false'));btn.setAttribute('aria-pressed','true');setDetail(spec,idx);btn.scrollIntoView({block:'nearest',inline:'center'})};
+    bar.appendChild(btn)});
+  bar.scrollLeft=0;
+  requestAnimationFrame(pbarArrows); setTimeout(pbarArrows,250);
 }
-
 /* --- línea de tiempo --- */
 const TLs={marks:[],visited:new Set(),cur:null};
 function tlLayout(W){const f=p=>Math.round(W*p);return{f,
@@ -451,12 +470,13 @@ function drawTL(step,hlIdx){
   if(!mob){const p=mk('text',{x:L.f(.04),y:ay-22,class:'tlt','font-size':10},svg);p.textContent='antes de 1939'}
   TLs.visited.forEach(m=>{if(m.k!=='m')return;if(cur.some(c=>c.a===m.a&&c.t===m.t))return;mk('circle',{cx:L.x(m.a),cy:ay,r:mob?3:4.5,fill:'var(--accent2)',opacity:.5},svg)});
   const ms=cur.filter(m=>m.k==='m').slice().sort((a,b)=>L.x(a.a)-L.x(b.a));let last=-999,lvl=0;
+  const dense=mob&&ms.length>=3&&(L.x(ms[ms.length-1].a)-L.x(ms[0].a))<W*0.5;
   ms.forEach(m=>{const x=L.x(m.a);lvl=(x-last<(mob?74:96))?(lvl+1)%(mob?2:3):0;last=x;
     const g=mk('g',{class:'fin'},svg);
     const th=mob?6:8;
     mk('path',{d:`M${x-th} ${ay-(mob?13:20)} L${x+th} ${ay-(mob?13:20)} L${x} ${ay-(mob?4:6)}Z`,fill:'#f0a04b',stroke:'#b36200','stroke-width':1.4},g);
     const t=mk('text',{x,y:ay-(mob?18:30)-lvl*(mob?11:14),'text-anchor':'middle','font-size':mob?9.5:11.5,'font-weight':700,fill:ink},g);
-    t.textContent=mob?((m.s||m.t)+' '+m.a):m.t;
+    t.textContent=dense?m.a:(mob?((m.s||m.t)+' '+m.a):m.t);
     if(!mob){const yv=mk('text',{x,y:ay+16,'text-anchor':'middle','font-size':10.5,'font-weight':800,fill:'#b36200'},g);yv.textContent=m.a}});
 }
 let hlPhaseKey=null;
@@ -570,6 +590,10 @@ function init(){
   $('#content').addEventListener('scroll',()=>{cancelAnimationFrame(init.r);init.r=requestAnimationFrame(onScroll)},{passive:true});
   $('#m_est').onclick=()=>setMode('estudio');$('#m_rep').onclick=()=>setMode('repaso');
   $('#m_est2').onclick=()=>setMode('estudio');$('#m_rep2').onclick=()=>setMode('repaso');
+  $('#pprev').onclick=()=>{const bar=$('#pbar');bar.scrollBy({left:-bar.clientWidth*0.7,behavior:'smooth'})};
+  $('#pnext').onclick=()=>{const bar=$('#pbar');bar.scrollBy({left:bar.clientWidth*0.7,behavior:'smooth'})};
+  $('#pbar').addEventListener('scroll',()=>{cancelAnimationFrame(init.s);init.s=requestAnimationFrame(pbarArrows)},{passive:true});
+  new ResizeObserver(pbarArrows).observe($('#pbar'));
   $('#cfgb').onclick=()=>{$('#cfg').classList.add('on');$('#score2').textContent=State.score+' pts'};
   $('#cfgx').onclick=()=>$('#cfg').classList.remove('on');
   $('#cfg').addEventListener('click',e=>{if(e.target.id==='cfg')e.currentTarget.classList.remove('on')});
