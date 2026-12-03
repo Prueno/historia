@@ -1,0 +1,19 @@
+UNIDAD INTERACTIVA · MÓDULO 1: TOTALITARISMOS (4.º ESO)
+
+Contenido de esta carpeta
+- index.html  -> la página completa (textos, ejercicios, glosario y preguntas van dentro).
+- img/        -> mapas y retratos que usa la página.
+
+Cómo publicarlo
+1. Sube la carpeta "totalitarismos" entera a tu servidor web (por FTP o desde el panel de tu hosting),
+   manteniendo la subcarpeta img/ junto a index.html.
+2. La dirección será del tipo:  https://tu-dominio/totalitarismos/
+3. No necesita base de datos, PHP ni instalación: son archivos estáticos.
+4. También se puede abrir sin servidor: doble clic en index.html.
+
+Notas
+- Funciona en ordenador, tablet y móvil.
+- El progreso de cada estudiante (aciertos) se guarda solo en su propio navegador.
+- Necesita conexión a Internet solo para la tipografía (Google Fonts) y para los enlaces externos;
+  sin conexión se ve con la tipografía del sistema.
+- Para integrarlo en Moodle u otra plataforma, basta con enlazar la dirección del paso 2.
