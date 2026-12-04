@@ -1,0 +1,23 @@
+UNIDAD INTERACTIVA · Grandes conflictos de la primera mitad del siglo XX (4.º ESO)
+
+Contenido
+- index.html: portada con los temas.
+- totalitarismos/: tema «Totalitarismos» (index.html + img/).
+- segunda-guerra-mundial/: tema «La Segunda Guerra Mundial» (index.html + img/).
+- holocausto/: tema «El Holocausto (Shoá)» (index.html + img/).
+
+Cómo publicarlo
+1. Sube la carpeta «unidad» entera a tu servidor web (FTP o panel del hosting).
+2. La dirección principal será del tipo https://tu-dominio/unidad/
+3. No necesita base de datos ni instalación: son archivos estáticos.
+4. Cada vez que se añada un tema, sustituye la carpeta «unidad» completa por la nueva.
+
+Métricas de visitas (opcional)
+- Abre «analitica.js» y sigue las 3 instrucciones del principio del archivo.
+- En tu panel de GoatCounter verás las visitas a la portada y a cada tema.
+- No usa cookies ni recoge datos personales del alumnado.
+
+Notas
+- Funciona en ordenador, tablet y móvil.
+- El progreso de cada estudiante se guarda solo en su propio navegador.
+- Necesita Internet solo para la tipografía y los enlaces externos.

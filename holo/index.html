@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>El Holocausto (Shoá)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: study material for 15-year-olds, close but rigorous
+   IDEA an annotated history dossier: archive paper, ink, a red pencil marking what matters
+   PICTURE the 1919-1939 timeline band, three lanes (Italia, URSS, Alemania), dots you can tap
+   COLOUR white ground, ink #1b1f24, archive red #b3261e accent, slate blue #2f4b7c support
+   TYPE Archivo (display) + Source Sans 3 (text)
+   LAYOUT laptop: title + progress across top, timeline full width beneath, sticky section bar; phone: stacked, timeline lanes stay full width */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171b);--ink:light-dark(#1b1f24,#e9ebee);--soft:light-dark(#5a6270,#a5adba);--line:light-dark(#dfe2e6,#2c3239);--panel:light-dark(#f4f5f7,#1c2026);--red:light-dark(#b3261e,#ff7a6e);--redbg:light-dark(#fbeceb,#3a1f1d);--blue:light-dark(#2f4b7c,#8fb0e8);--bluebg:light-dark(#e9eef7,#1d2738);--ok:light-dark(#1f7a4a,#5fd39a);--okbg:light-dark(#e6f4ec,#173226);--ko:light-dark(#b3261e,#ff7a6e);--amp:light-dark(#7a5a00,#f0c75e);--ampbg:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;line-height:1.1;letter-spacing:-.015em}
+a{color:var(--blue)}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.read{max-width:820px}
+header.band{border-bottom:1px solid var(--line);padding-bottom:20px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.kicker{color:var(--red);font-weight:700;font-size:15px;margin:0 0 6px}
+h1{font-size:clamp(38px,6vw,60px);margin:0;font-weight:800}
+.lead{color:var(--soft);margin:8px 0 0;max-width:60ch}
+.prog{display:flex;gap:6px;align-items:flex-end}
+.prog a{display:grid;justify-items:center;gap:4px;text-decoration:none;color:var(--soft);font-size:13px;font-weight:600}
+.prog .bar{width:34px;height:52px;border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden;background:var(--panel)}
+.prog .bar i{position:absolute;left:0;right:0;bottom:0;background:var(--red);transition:height .4s}
+.tl{margin-top:22px}
+.tl h2{font-size:18px;margin:0 0 10px;color:var(--soft);font-weight:700}
+.lane{display:grid;grid-template-columns:136px minmax(0,1fr);align-items:center;min-height:46px;border-top:1px solid var(--line)}
+.lane b{font-family:Archivo;font-size:15px;line-height:1.15;padding:6px 10px 6px 0}
+.track{position:relative;height:46px;margin:0 14px}.years>div:last-child{margin:0 14px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--line)}
+.dot{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid var(--bg);background:var(--blue);cursor:pointer;padding:0}
+.dot.span{border-radius:11px;margin-left:0}
+.dot[aria-pressed=true]{background:var(--red);transform:scale(1.25)}
+.dot:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.years{display:grid;grid-template-columns:136px minmax(0,1fr);border-top:1px solid var(--line)}
+.years div{position:relative;height:24px;font-size:13px;color:var(--soft)}
+.years span{position:absolute;transform:translateX(-50%);top:4px;white-space:nowrap}
+.tlcap{min-height:52px;margin:8px 0 0;padding:10px 14px;background:var(--panel);border-radius:8px;font-size:16px}
+.tlcap strong{color:var(--red)}
+nav.sec{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav.sec .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.sec a{flex:none;padding:12px 12px;text-decoration:none;color:var(--soft);font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.sec a.on{color:var(--ink);border-color:var(--red)}
+section.ap{border-bottom:1px solid var(--line);scroll-margin-top:52px}
+section.ap>.wrap>h2{font-size:clamp(28px,4vw,42px);margin:0 0 18px}
+section.ap>.wrap>h2 .n{color:var(--red);margin-right:.25em}
+section.ap.esp{background:var(--panel)}
+.gal{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.gi{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:zoom-in;background:var(--panel);aspect-ratio:4/3}
+.gi img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
+.gi:hover,.gi:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.aviso{border-left:3px solid var(--soft);padding:6px 10px;color:var(--soft);font-size:15px;margin:0 0 10px}
+dialog#lb{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:min(1100px,96vw);width:96vw;border-radius:12px}
+dialog#lb::backdrop{background:rgba(0,0,0,.82)}
+#lb .lbimg{display:block;width:100%;max-height:72vh;object-fit:contain;background:#111}
+#lb .lbcap{padding:10px 14px 4px;font-size:16px;line-height:1.45;max-height:22vh;overflow:auto}
+#lb .lbbar{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:6px 14px 12px}
+#lb .lbbar span{color:var(--soft);font-size:14px;margin-right:auto}#lb .lbbar .btn{white-space:nowrap;min-width:48px}
+
+.espk{font:700 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+figure.mapa-g{margin:22px 0;clear:both}figure.mapa-g img{display:block;width:100%;height:auto;background:#fff}
+figure.mapa-g figcaption,.visor figcaption{padding:8px 12px;font-size:15px;line-height:1.4}figure.mapa-g figcaption b{color:var(--red);font:700 13px Archivo;margin-right:6px}
+figure.mapa-g figcaption small{color:var(--soft);font-size:13px}
+.visor .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.visor .tabs button{font:600 15px "Source Sans 3",sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.visor .tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}.visor figure{margin:0}.visor img{display:block;width:100%;height:auto;background:#fff}
+.read h3{font-size:24px;margin:34px 0 10px}
+.read h4{font-size:19px;margin:26px 0 8px}
+.read p,.read li{max-width:68ch}
+.read strong{font-weight:700}
+blockquote{margin:22px 0;padding:14px 18px;border-left:4px solid var(--blue);background:var(--bluebg);border-radius:0 10px 10px 0}
+blockquote p{margin:6px 0}
+blockquote ul{margin:6px 0;padding-left:20px}
+blockquote.key{border-color:var(--red);background:var(--redbg)}
+blockquote.doc{border-color:var(--soft);background:var(--panel)}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-family:Archivo;font-size:15px;background:var(--panel)}
+.c-num{width:1%;white-space:nowrap;text-align:center;padding-left:6px;padding-right:6px}
+.c-corta{width:1%;white-space:nowrap}
+.c-media{width:10.5em;min-width:8em}
+.g{display:inline-grid;place-items:center;width:20px;height:20px;margin:0 2px;border-radius:50%;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font:700 12px/1 Archivo,sans-serif;cursor:pointer;vertical-align:2px;padding:0}
+.g:hover,.g:focus-visible{background:var(--blue);color:var(--bg);outline:none}
+#pop{position:fixed;z-index:20;max-width:min(360px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:16px}
+#pop h5{font:700 17px/1.2 Archivo,sans-serif;margin:0 0 6px;padding-right:26px}
+#pop p{margin:0}
+#pop .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:none;color:var(--soft);font-size:20px;cursor:pointer}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;margin-bottom:6px}
+.tag.f{background:var(--bluebg);color:var(--blue)}
+.tag.a{background:var(--ampbg);color:var(--amp)}
+.w{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+blockquote .w{margin:12px 0 4px}
+.w h4{margin:0 0 4px;font-size:19px}
+.w .hint{color:var(--soft);font-size:15px;margin:0 0 12px}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--red)}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cmp{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:pan-y}
+.cmp img{display:block;width:100%;height:auto}
+.cmp .ov{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.cmp .ov img{width:100%}
+.cmp .hd{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--red)}
+.cmp .hd b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:var(--red);color:#fff;font:700 14px Archivo,sans-serif;padding:7px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}.cmp .hd b i{font-style:normal;font-size:11px;opacity:.85}
+.cmp .lb{position:absolute;top:8px;background:var(--ink);color:var(--bg);font:700 15px Archivo;padding:4px 10px;border-radius:6px;transition:opacity .2s;pointer-events:none}
+.cmpbar{display:flex;gap:10px;align-items:center;margin-top:10px}.cmpbar input{flex:1}.cmpbar .btn{white-space:nowrap}.cmpst{margin:6px 0 0;font-size:15px;color:var(--soft);text-align:center}.cmpst b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.mq{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt{text-align:left;font:16px/1.35 "Source Sans 3",sans-serif;padding:11px 14px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ko{border-color:var(--ko);background:var(--redbg)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25)}
+.fb{margin:10px 0 0;padding:10px 14px;border-radius:8px;font-size:16px}
+.fb.ok{background:var(--okbg)}
+.fb.ko{background:var(--redbg)}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 12px}
+.chip{font:600 15px/1.3 "Source Sans 3",sans-serif;text-align:left;padding:10px 12px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chip.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.chip.done{border-color:var(--ok);background:var(--okbg);cursor:default}
+.chip.bad{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.col{border:1.5px dashed var(--line);border-radius:10px;padding:10px;min-height:120px;cursor:pointer;background:var(--bg)}
+.col h5{font:700 16px Archivo;margin:0 0 8px}
+.col.hot{border-color:var(--red);background:var(--redbg)}
+.col .chip{width:100%;margin-bottom:6px;cursor:default}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ord li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.ord ol{padding-left:24px;margin:0}
+.ord .mv{display:flex;gap:4px}
+.ord .mv button{width:44px;height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:16px}
+.ord li.ok{background:var(--okbg)}
+.ord li.ko{background:var(--redbg)}
+.q{margin:0 0 18px}
+.q p.qt{font-weight:700;margin:0 0 8px}
+.score{font:800 22px Archivo}
+.res{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.rc{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.rc .meta{font-size:14px;color:var(--soft)}
+.rc .ty{font:700 13px Archivo;color:var(--blue);background:var(--bluebg);padding:2px 8px;border-radius:999px;align-self:flex-start}
+.rc h5{font:700 17px/1.25 Archivo;margin:0}
+.rc h5 a{color:var(--ink)}
+.rc .pg{font-size:15px;background:var(--panel);padding:8px 10px;border-radius:6px;margin-top:auto}
+.ext{font-size:14px;color:var(--soft);margin:0 0 10px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{min-height:150px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card .t{font:800 20px/1.15 Archivo}
+.card .d{display:none;margin-top:8px;font-size:16px}
+.card[aria-expanded=true]{background:var(--bg);border-color:var(--red)}
+.card[aria-expanded=true] .d{display:block}
+.card .s{font-size:13px;color:var(--soft);margin-top:8px}
+#glos dl{columns:2 320px;column-gap:32px;margin:0}
+#glos .it{break-inside:avoid;margin:0 0 14px}
+#glos dt{font:700 17px Archivo}
+#glos dd{margin:2px 0 0}
+#glos input{font:16px "Source Sans 3";padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;width:min(100%,420px);background:var(--bg);color:var(--ink);margin-bottom:16px}
+.temas{background:var(--ink);color:var(--bg);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px)}
+.temas .wrap{display:flex;gap:2px;align-items:stretch;overflow-x:auto;scrollbar-width:none}
+.temas a,.temas span{flex:none;color:inherit;text-decoration:none;padding:11px 12px;font:600 15px "Source Sans 3",sans-serif;white-space:nowrap;opacity:.78;border-bottom:3px solid transparent}
+.temas a:hover{opacity:1}
+.temas a.on{opacity:1;border-color:var(--red)}
+.temas span.off{opacity:.42}
+.temas span.off small{font-size:13px;margin-left:4px}
+.temas a.ini{font-family:Archivo;font-weight:800;opacity:1;margin-right:6px}
+.sig{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;padding:18px 20px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none}
+.sig b{font:800 22px/1.15 Archivo}
+.sig span{font-size:15px;opacity:.8}
+footer{font-size:14px;color:var(--soft)}
+.ficha{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin:18px 0 26px;max-width:640px}
+.ficha.solo{grid-template-columns:minmax(0,1fr);max-width:300px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start;margin:4px 0 18px}.duo>.txt>:first-child{margin-top:0}.duo>.txt>:last-child{margin-bottom:0}.duo .ficha.solo{margin:4px 0 0;max-width:none}
+.duo .ficha img{height:250px}.ficha.fila{grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:calc(var(--n)*230px)}
+.ficha figure,figure.ret{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+.ficha img,figure.ret img{display:block;width:100%;height:220px;object-fit:cover;object-position:center 20%}
+.ficha figure.mapa img{object-fit:contain;background:var(--bg)}
+.ficha figcaption,figure.ret figcaption{padding:7px 10px 8px;font-size:15px;line-height:1.3}
+.ficha figcaption b,figure.ret figcaption b{display:block;font:700 13px Archivo;color:var(--red);margin-bottom:2px}
+.read .scroll,.read .w,.read blockquote{clear:both}
+figure.ret figcaption small,.ficha figcaption small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+figure.ret{float:right;width:min(220px,40%);margin:4px 0 12px 18px}
+figure.ret img{height:240px}
+.creditos{margin-top:14px;font-size:13px}
+.creditos li{margin-bottom:4px}
+@media(max-width:600px){.ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.ficha img,figure.ret img{height:170px}.ficha figcaption small{display:none}.ficha figcaption{font-size:14px;padding:6px 8px}.ficha figcaption b{font-size:13px;margin-bottom:0}.duo{grid-template-columns:minmax(0,1fr) 40%;gap:12px}.duo .ficha img{height:160px}figure.ret{width:44%;margin-left:12px}}
+@media(max-width:700px){.top{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.pairs{grid-template-columns:1fr}.lane{grid-template-columns:minmax(0,1fr)}.years{grid-template-columns:0 minmax(0,1fr)}.lane b{font-size:13px;padding:8px 0 0;color:var(--soft)}.track{height:40px}.dot{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:2px}.dot.span{border-radius:8px}}
+@media(max-width:600px){.c-media{width:7.5em;min-width:6.5em}.c-corta{white-space:normal;min-width:4.5em;max-width:7.5em}.g{width:26px;height:26px;font-size:14px;vertical-align:1px}table{font-size:15px}th,td{padding:7px 6px}body{font-size:17px}.w{padding:14px}.chip,.opt{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+
+<nav class="temas" aria-label="Temas de la unidad"><div class="wrap"><a class="ini" href="../index.html">Inicio</a><a href="../totalitarismos/index.html">Totalitarismos</a><a href="../segunda-guerra-mundial/index.html">2.ª Guerra Mundial</a><a class="on" href="index.html" aria-current="page">Holocausto</a></div></nav>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="kicker">Geografía e Historia · 4.º ESO · Tema 3</p>
+        <h1>El Holocausto (Shoá)</h1>
+        <p class="lead">Persecución, exterminio sistemático y memoria histórica en la Europa nazi (1933–1945).</p>
+      </div>
+      <div><p class="hint" style="margin:0 0 6px;color:var(--soft);font-size:14px">Tu progreso (aciertos por apartado)</p><div class="prog" id="prog" aria-label="Tu progreso por apartado"></div></div>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</header>
+<nav class="sec" aria-label="Apartados"><div class="wrap" id="nav"></div></nav>
+<main>
+<section class="ap band" id="ap1"><div class="wrap"><h2><span class="n">1.</span>Definición y contexto</h2><div class="read"><blockquote>
+<p><strong>🎯 En este apartado vas a descubrir…</strong></p>
+<ul>
+<li>Qué fue el Holocausto y cómo se llama en hebreo.</li>
+<li>En qué ideas se apoyaba el nazismo para perseguir a los judíos.</li>
+<li>Qué papel tuvo la propaganda.</li>
+<li>Qué colectivos fueron víctimas del terror nazi.</li>
+</ul>
+</blockquote>
+<p>En este tema vas a estudiar la <strong>persecución</strong>, el <strong>exterminio sistemático</strong> y la <strong>memoria histórica</strong> en la Europa nazi entre <strong>1933 y 1945</strong>. Es uno de los capítulos más duros de la historia, así que vamos a acercarnos a él con calma y con respeto.</p>
+<h3 id="qué-fue-el-holocausto">¿Qué fue el Holocausto?</h3>
+<h4 id="definición-histórica">Definición histórica</h4>
+<p>El <strong>Holocausto</strong> <button class="g" data-t="Holocausto" aria-label="Glosario: Holocausto">?</button> fue un <strong>genocidio</strong> <button class="g" data-t="genocidio" aria-label="Glosario: genocidio">?</button> <strong>planificado y ejecutado por el Estado nazi alemán y sus colaboradores</strong> entre <strong>1933 y 1945</strong>. Fíjate en las dos palabras clave: <em>planificado</em> y <em>ejecutado por un Estado</em>. No fue un estallido de violencia descontrolada, sino algo organizado desde el poder.</p>
+<p>Supuso el <strong>asesinato sistemático e industrializado</strong> de <strong>seis millones de judíos europeos</strong>, es decir, <strong>dos tercios de la población judía de Europa</strong>. Dicho de otro modo: de cada tres judíos que vivían en Europa, dos fueron asesinados.</p>
+<p>En hebreo se denomina <strong>Shoá</strong> <button class="g" data-t="Shoá" aria-label="Glosario: Shoá">?</button>, que significa <strong>«la Catástrofe»</strong>.</p>
+<blockquote class="key">
+<p><strong>💡 Idea clave</strong> El Holocausto fue un genocidio <strong>planificado por un Estado</strong> y llevado a cabo de forma <strong>sistemática e industrializada</strong>: seis millones de judíos europeos, dos tercios de los que vivían en Europa, fueron asesinados.</p>
+</blockquote>
+<h4 id="raíces-ideológicas-del-nazismo">Raíces ideológicas del nazismo</h4>
+<p>¿Cómo pudo llegar a pasar algo así? El nazismo se apoyaba en varias ideas que, juntas, abrieron el camino al genocidio:</p>
+<ul>
+<li><strong>Antisemitismo</strong> <button class="g" data-t="antisemitismo" aria-label="Glosario: antisemitismo">?</button> <strong>racial.</strong> Los nazis consideraban a los judíos una <strong>«raza inferior»</strong> y una <strong>amenaza biológica</strong> para la supuesta <strong>«raza aria»</strong>. Fíjate: estas expresiones son términos de la propaganda nazi, por eso van siempre entre comillas.</li>
+<li><strong>Nacionalismo</strong> <button class="g" data-t="nacionalismo" aria-label="Glosario: nacionalismo">?</button> <strong>extremo y darwinismo social</strong> <button class="g" data-t="darwinismo social" aria-label="Glosario: darwinismo social">?</button>, aplicados a la <strong>política del Estado</strong>.</li>
+</ul>
+<div class="duo"><div class="txt"><ul>
+<li><strong>La propaganda</strong> <button class="g" data-t="propaganda" aria-label="Glosario: propaganda">?</button>. El régimen la utilizó, con <strong>Joseph Goebbels</strong> al frente, para <strong>deshumanizar a las minorías</strong>, es decir, para presentarlas ante la población como si no fueran personas iguales a las demás.</li>
+</ul></div><div class="ficha solo"><figure class=""><img alt="Retrato en blanco y negro de Joseph Goebbels con uniforme" loading="lazy" src="img/retrato-goebbels.jpg"/><figcaption><b>¿Quién?</b>Joseph Goebbels, ministro de propaganda nazi<small>Bundesarchiv · CC BY-SA 3.0 DE</small></figcaption></figure></div></div>
+
+<blockquote>
+<p><strong>🤔 Para pensar</strong> ¿Por qué crees que, para perseguir a un grupo de personas, el régimen necesitaba primero deshumanizarlo con la propaganda?</p>
+</blockquote>
+<h3 id="quiénes-fueron-las-víctimas-del-terror-nazi">¿Quiénes fueron las víctimas del terror nazi?</h3>
+<p>Los judíos fueron el principal objetivo, pero no los únicos. Estos son los colectivos que sufrieron el terror nazi:</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Colectivo</th>
+<th>¿Qué sufrió?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Población judía</strong></td>
+<td>Fue el <strong>principal objetivo del exterminio total</strong>: aproximadamente <strong>6 millones de víctimas</strong>.</td>
+</tr>
+<tr class="even">
+<td><strong>Pueblo gitano</strong> (romaní y sinti)</td>
+<td>Sufrió una <strong>persecución racial</strong> conocida como <strong>Porrajmos</strong> <button class="g" data-t="Porrajmos" aria-label="Glosario: Porrajmos">?</button>: entre <strong>250 000 y 500 000</strong> personas fueron asesinadas.</td>
+</tr>
+<tr class="odd">
+<td><strong>Personas con discapacidad física o mental</strong></td>
+<td>Fueron víctimas del programa <strong>«Aktion T4»</strong> <button class="g" data-t="Aktion T4" aria-label="Glosario: Aktion T4">?</button> de <strong>eutanasia forzosa</strong>.</td>
+</tr>
+<tr class="even">
+<td><strong>Otros colectivos perseguidos</strong></td>
+<td><strong>Opositores políticos</strong> (comunistas, socialistas), <strong>testigos de Jehová</strong>, <strong>homosexuales</strong>, <strong>prisioneros de guerra soviéticos</strong> y cerca de <strong>9000 republicanos españoles</strong> deportados, principalmente a <strong>Mauthausen</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="key">
+<p><strong>💡 Idea clave</strong> Para los nazis, el exterminio <strong>total</strong> era el de los judíos, pero la persecución alcanzó también a gitanos, personas con discapacidad, opositores políticos, testigos de Jehová, homosexuales, prisioneros soviéticos y republicanos españoles.</p>
+</blockquote>
+<blockquote>
+<p><strong>🧩 Pon a prueba lo que sabes</strong> Empareja cada colectivo con lo que sufrió bajo el régimen nazi.</p>
+</blockquote>
+<div class="w" data-w="victimas"></div>
+<div class="w" data-w="quiz" data-ap="1"></div><div class="w" data-w="recursos" data-ap="1"></div></div></div></section>
+<section class="ap band" id="ap2"><div class="wrap"><h2><span class="n">2.</span>Evolución histórica</h2><div class="read"><blockquote>
+<p><strong>🎯 En este apartado vas a descubrir…</strong></p>
+<ul>
+<li>Las cuatro fases de la persecución, de 1933 a 1945.</li>
+<li>Cómo los judíos pasaron de ciudadanos a marginados con las Leyes de Núremberg y la Noche de los Cristales Rotos.</li>
+<li>Cómo era la vida en los guetos.</li>
+<li>Qué fue la «Solución Final» y qué diferencia había entre un campo de concentración y uno de exterminio.</li>
+</ul>
+</blockquote>
+<h3 id="las-cuatro-fases-de-la-persecución-19331945">Las cuatro fases de la persecución (1933–1945)</h3>
+<p>La persecución no llegó de golpe: se fue endureciendo paso a paso. En este tema la dividimos en <strong>cuatro fases</strong>. Mira la tabla de un vistazo y luego iremos fase por fase.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th class="c-corta">Fase</th>
+<th class="c-corta">Años</th>
+<th class="c-media">Título</th>
+<th>Hechos clave</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="c-corta"><strong>Fase 1</strong></td>
+<td class="c-corta">1933–1938</td>
+<td class="c-media"><strong>Exclusión legal y social</strong></td>
+<td>• <strong>Boicot</strong> a comercios judíos y <strong>expulsión de funcionarios</strong> (1933).<br/>• <strong>Leyes de Núremberg</strong> (1935): retirada de la ciudadanía alemana.<br/>• <strong>Noche de los Cristales Rotos</strong> (noviembre de 1938): destrucción de sinagogas y tiendas.</td>
+</tr>
+<tr class="even">
+<td class="c-corta"><strong>Fase 2</strong></td>
+<td class="c-corta">1939–1941</td>
+<td class="c-media"><strong>Aislamiento en guetos</strong></td>
+<td>• <strong>Invasión de Polonia</strong> (1939): millones de judíos quedan bajo control nazi.<br/>• Creación de <strong>guetos cerrados</strong> (Varsovia, Lodz): hambre, hacinamiento y tifus.<br/>• Obligación de llevar la <strong>estrella amarilla de David</strong>.</td>
+</tr>
+<tr class="odd">
+<td class="c-corta"><strong>Fase 3</strong></td>
+<td class="c-corta">1941–1944</td>
+<td class="c-media"><strong>Exterminio sistemático</strong></td>
+<td>• <strong>Invasión de la URSS</strong> (1941): fusilamientos masivos por los <strong>Einsatzgruppen</strong>.<br/>• <strong>Conferencia de Wannsee</strong> (enero de 1942): coordinación de la «Solución Final».<br/>• <strong>Deportación en trenes de ganado</strong> a campos de exterminio con cámaras de gas.</td>
+</tr>
+<tr class="even">
+<td class="c-corta"><strong>Fase 4</strong></td>
+<td class="c-corta">1944–1945</td>
+<td class="c-media"><strong>Marchas de la muerte y liberación</strong></td>
+<td>• <strong>Avance aliado</strong>: evacuación forzada de los campos hacia Alemania.<br/>• <strong>Liberación de Auschwitz</strong> (27 de enero de 1945) por el <strong>Ejército Rojo</strong>.<br/>• <strong>Juicios de Núremberg</strong> (1945–1946): condena por crímenes contra la humanidad.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>🧠 Para recordar:</strong> fíjate en los títulos de las fases: <strong>excluir → aislar → exterminar → liberar</strong>. Cada fase fue un paso más grave que la anterior, hasta que el avance aliado puso fin al horror.</p>
+</blockquote>
+<blockquote>
+<p><strong>🧩 ¿En qué fase ocurrió?</strong> Clasifica cada hecho en su fase. Si dudas, vuelve a mirar la tabla.</p>
+</blockquote>
+<div class="w" data-w="fases"></div>
+<h3 id="fase-1-19331938.-de-ciudadanos-a-marginados-la-exclusión-legal">Fase 1 (1933–1938). De ciudadanos a marginados: la exclusión legal</h3>
+<p>En esta primera fase, el régimen fue quitando a los judíos sus derechos <strong>mediante leyes</strong>, hasta convertirlos en marginados dentro de su propio país.</p>
+<h4 id="las-leyes-de-núremberg-septiembre-de-1935">Las Leyes de Núremberg (septiembre de 1935)</h4>
+<p>Las <strong>Leyes de Núremberg</strong> <button class="g" data-t="Leyes de Núremberg" aria-label="Glosario: Leyes de Núremberg">?</button> convirtieron la discriminación en ley. Estas fueron sus medidas principales:</p>
+<ul>
+<li><strong>Ley de Ciudadanía del Reich.</strong> Solo los de <strong>«sangre alemana»</strong> podían ser <strong>ciudadanos con plenos derechos</strong>. Los judíos pasaron a ser simples <strong>«súbditos»</strong>.</li>
+<li><strong>Ley para la Protección de la Sangre y el Honor Alemanes.</strong> <strong>Prohibió los matrimonios y las relaciones</strong> entre judíos y alemanes no judíos.</li>
+<li><strong>Definición racial.</strong> Se consideraba judío a quien tuviera <strong>tres o cuatro abuelos judíos</strong>, <strong>independientemente de su religión actual</strong>. Es decir, lo que contaba para los nazis no era la fe de una persona, sino su origen.</li>
+<li><strong>Exclusión económica.</strong> Se les <strong>prohibió ejercer la medicina, la abogacía o la docencia</strong>, o <strong>tener negocios</strong>.</li>
+</ul>
+<h4 id="la-noche-de-los-cristales-rotos-9-10-nov.-1938">La Noche de los Cristales Rotos (9-10 nov. 1938)</h4>
+<p>La <strong>Noche de los Cristales Rotos</strong> <button class="g" data-t="Noche de los Cristales Rotos" aria-label="Glosario: Noche de los Cristales Rotos">?</button> fue un <strong>pogromo</strong> <button class="g" data-t="pogromo" aria-label="Glosario: pogromo">?</button>, es decir, un <strong>ataque violento</strong>, organizado por las <strong>SA</strong> y las <strong>SS</strong> en <strong>toda Alemania y Austria</strong>. El régimen quiso hacerlo pasar por una <strong>«ira popular espontánea»</strong>, pero, como ves, fue algo organizado.</p>
+<ul>
+<li>Más de <strong>1400 sinagogas</strong> fueron incendiadas y unas <strong>7500 tiendas judías</strong>, saqueadas.</li>
+<li>Alrededor de <strong>30 000 hombres judíos</strong> fueron detenidos y enviados a los <strong>primeros campos de concentración</strong> (<strong>Dachau, Buchenwald</strong>).</li>
+</ul>
+<p>¿Por qué es tan importante esta noche? Porque fue un <strong>punto de inflexión</strong>: el régimen pasó de la <strong>discriminación legal</strong> a la <strong>violencia física abierta</strong>.</p>
+<blockquote class="key">
+<p><strong>💡 Idea clave</strong> En la fase 1, primero llegaron las <strong>leyes</strong> (Núremberg, 1935), que quitaron a los judíos la ciudadanía y sus derechos; después, la <strong>violencia abierta</strong> (Noche de los Cristales Rotos, 1938).</p>
+</blockquote>
+<h3 id="fase-2-19391941.-el-aislamiento-la-vida-en-los-guetos">Fase 2 (1939–1941). El aislamiento: la vida en los guetos</h3>
+<h4 id="qué-eran-los-guetos-nazis">¿Qué eran los guetos nazis?</h4>
+<p>Los <strong>guetos</strong> <button class="g" data-t="gueto" aria-label="Glosario: gueto">?</button> eran <strong>barrios cerrados y vigilados</strong> en ciudades ocupadas de <strong>Europa del Este</strong> (sobre todo en <strong>Polonia</strong>) donde se concentró a la población judía. ¿Cómo era la vida allí?</p>
+<ul>
+<li><strong>Hacinamiento.</strong> El <strong>Gueto de Varsovia</strong> llegó a encerrar a <strong>más de 400 000 personas</strong> en apenas el <strong>2,4 % de la superficie de la ciudad</strong>.</li>
+<li><strong>Condiciones extremas.</strong> Raciones de hambre (<strong>menos de 300 calorías diarias</strong>), <strong>falta de medicinas</strong> y <strong>epidemias constantes de tifus</strong>.</li>
+<li><strong>Administración.</strong> Los guetos se gestionaban mediante los <strong>Judenräte</strong> <button class="g" data-t="Judenräte" aria-label="Glosario: Judenräte">?</button> (consejos judíos), <strong>obligados a cumplir las órdenes alemanas</strong>.</li>
+<li><strong>Resistencia.</strong> El <strong>Levantamiento del Gueto de Varsovia</strong> (<strong>abril-mayo de 1943</strong>) demostró la <strong>voluntad de luchar frente a la deportación</strong>.</li>
+</ul>
+<blockquote>
+<p><strong>📌 Dato clave</strong> Se establecieron <strong>más de 1000 guetos</strong> en Europa oriental. <strong>Más de 800 000 personas murieron en ellos</strong> antes siquiera de llegar a los campos.</p>
+</blockquote>
+<blockquote class="doc">
+<p><strong>📜 Espacio documental · Testimonio histórico</strong> <em>«Nuestras calles están llenas de gente pálida como cadáveres. El hambre lo domina todo.»</em></p>
+<p>Fragmento del diario de <strong>Dawid Sierakowiak</strong>, adolescente en el gueto de Lodz (1941).</p>
+</blockquote>
+<blockquote>
+<p><strong>🤔 Para pensar</strong> Dawid Sierakowiak era un adolescente cuando escribió su diario. ¿Qué detalles de la vida en el gueto, de los que has leído arriba, se reflejan en estas dos frases?</p>
+</blockquote>
+<blockquote>
+<p><strong>🖼️ Espacio documental: imágenes</strong> Estas imágenes del material muestran cómo era la vida en los guetos. Obsérvalas con atención y lee sus pies.</p>
+</blockquote>
+<div class="w" data-w="galeria-guetos"></div>
+<h3 id="fase-3-19411944.-la-solución-final-y-los-campos-de-exterminio">Fase 3 (1941–1944). La «Solución Final» y los campos de exterminio</h3>
+<h4 id="los-einsatzgruppen-holocausto-por-balas">1941: Los Einsatzgruppen (Holocausto por balas)</h4>
+<p>Tras invadir la URSS, los <strong>Einsatzgruppen</strong> <button class="g" data-t="Einsatzgruppen" aria-label="Glosario: Einsatzgruppen">?</button>, <strong>escuadrones móviles de las SS</strong>, fusilaron a <strong>más de 1,5 millones de judíos</strong> en <strong>barrancos y bosques</strong> (por ejemplo, en <strong>Babi Yar</strong>). Por eso a esta etapa se la conoce como el <strong>«Holocausto por balas»</strong>.</p>
+<p>Después, los <strong>mandos nazis</strong> buscaron un método <strong>más rápido, más barato y menos traumático para los verdugos</strong>.</p>
+<h4 id="conferencia-de-wannsee-20-de-enero-de-1942">Conferencia de Wannsee (20 de enero de 1942)</h4>
+<div class="duo"><div class="txt"><p>La <strong>Conferencia de Wannsee</strong> <button class="g" data-t="Conferencia de Wannsee" aria-label="Glosario: Conferencia de Wannsee">?</button> fue una <strong>reunión de altos cargos nazis</strong> celebrada <strong>cerca de Berlín</strong> y <strong>presidida por Reinhard Heydrich</strong>. En ella se coordinó la <strong>«Solución Final»</strong> <button class="g" data-t="Solución Final" aria-label="Glosario: Solución Final">?</button>: se organizó la <strong>deportación ferroviaria de 11 millones de judíos europeos</strong> hacia <strong>centros de exterminio en Polonia</strong>.</p></div><div class="ficha solo"><figure class=""><img alt="Retrato fotográfico de Reinhard Heydrich" loading="lazy" src="img/retrato-heydrich.jpg"/><figcaption><b>¿Quién?</b>Reinhard Heydrich, presidió la Conferencia de Wannsee<small>Wikimedia Commons · CC BY-SA 3.0 DE</small></figcaption></figure></div></div>
+
+<blockquote class="key">
+<p><strong>💡 Idea clave</strong> En Wannsee se coordinó <strong>cómo llevar a cabo</strong> la «Solución Final»: la <strong>deportación en tren</strong> de los judíos europeos hacia <strong>centros de exterminio en Polonia</strong>.</p>
+</blockquote>
+<blockquote>
+<p><strong>🖼️ Espacio documental: imágenes</strong> En esta galería verás la lista de judíos europeos que se utilizó en la conferencia, mapas e infografías del Holocausto en Europa. Fíjate en las rutas de deportación y en los porcentajes de cada país.</p>
+</blockquote>
+<div class="w" data-w="galeria-wannsee"></div>
+<h4 id="concentración-vs.-exterminio">Concentración vs. Exterminio</h4>
+<p>Es muy importante que no confundas estos dos tipos de campos:</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th class="c-corta"></th>
+<th><strong>Campos de concentración</strong> <button class="g" data-t="campo de concentración" aria-label="Glosario: campo de concentración">?</button></th>
+<th><strong>Campos de exterminio</strong> <button class="g" data-t="campo de exterminio" aria-label="Glosario: campo de exterminio">?</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="c-corta"><strong>Ejemplos</strong></td>
+<td><strong>Dachau, Buchenwald, Mauthausen</strong></td>
+<td><strong>Chelmno, Belzec, Sobibor, Treblinka, Majdanek y Auschwitz-Birkenau</strong></td>
+</tr>
+<tr class="even">
+<td class="c-corta"><strong>¿Para qué se crearon?</strong></td>
+<td>Para el <strong>encarcelamiento</strong> y los <strong>trabajos forzados extenuantes</strong>.</td>
+<td>Eran <strong>fábricas de muerte</strong>, creadas para <strong>asesinar nada más llegar</strong>.</td>
+</tr>
+<tr class="odd">
+<td class="c-corta"><strong>Consecuencia</strong></td>
+<td><strong>Altísima mortalidad</strong>.</td>
+<td>Muerte en las cámaras de gas nada más llegar, tras la selección en el andén.</td>
+</tr>
+</tbody>
+</table></div>
+<p>En los campos de exterminio se hacía una <strong>selección en el andén</strong>: <strong>ancianos, niños y enfermos</strong> eran enviados <strong>directamente a las cámaras de gas</strong> (con gas <strong>Zyklon B</strong> <button class="g" data-t="Zyklon B" aria-label="Glosario: Zyklon B">?</button>) y a los <strong>crematorios</strong>.</p>
+<p><strong>Auschwitz-Birkenau</strong> <button class="g" data-t="Auschwitz" aria-label="Glosario: Auschwitz">?</button> fue el <strong>mayor complejo</strong>: allí fueron asesinadas <strong>más de 1,1 millones de personas</strong>.</p>
+<blockquote>
+<p><strong>🧩 ¿Concentración o exterminio?</strong> Clasifica cada campo según su tipo.</p>
+</blockquote>
+<div class="w" data-w="campos"></div>
+<blockquote>
+<p><strong>🖼️ Espacio documental: imágenes</strong> La siguiente galería reúne fotografías de Auschwitz-Birkenau. Algunas son duras de ver. Míralas con calma y con respeto: muestran lo que ocurrió a personas reales.</p>
+</blockquote>
+<div class="w" data-w="galeria-auschwitz"></div>
+<div class="w" data-w="quiz" data-ap="2"></div><div class="w" data-w="recursos" data-ap="2"></div></div></div></section>
+<section class="ap band" id="ap3"><div class="wrap"><h2><span class="n">3.</span>Actitudes ante el genocidio</h2><div class="read"><blockquote>
+<p><strong>🎯 En este apartado vas a descubrir…</strong></p>
+<ul>
+<li>Por qué el exterminio necesitó la colaboración de muchas personas.</li>
+<li>Cómo resistieron los judíos, con armas y sin ellas.</li>
+<li>Quiénes fueron los Justos entre las Naciones, como Ángel Sanz Briz.</li>
+</ul>
+</blockquote>
+<h3 id="verdugos-resistentes-y-salvadores">Verdugos, resistentes y salvadores</h3>
+<p>Ante el genocidio no todo el mundo actuó igual. Vamos a ver tres actitudes muy distintas.</p>
+<h4 id="colaboradores-y-pasividad">Colaboradores y pasividad</h4>
+<p>El exterminio <strong>no lo hicieron solo unos pocos</strong>: requirió <strong>miles de funcionarios, ferroviarios, policías</strong> y <strong>gobiernos colaboracionistas</strong> <button class="g" data-t="colaboracionismo" aria-label="Glosario: colaboracionismo">?</button>, como la <strong>Francia de Vichy</strong> <button class="g" data-t="Francia de Vichy" aria-label="Glosario: Francia de Vichy">?</button>, <strong>Hungría</strong> y <strong>Croacia</strong>.</p>
+<p>Además, <strong>la mayoría de la población europea guardó silencio</strong>, por <strong>miedo</strong>, por <strong>antisemitismo</strong> o por <strong>indiferencia</strong>.</p>
+<h4 id="resistencia-judía">Resistencia judía</h4>
+<p>Los judíos no se limitaron a sufrir la persecución: resistieron de dos maneras.</p>
+<ul>
+<li><strong>Resistencia armada</strong> <button class="g" data-t="resistencia armada" aria-label="Glosario: resistencia armada">?</button>. Hubo <strong>levantamientos en guetos</strong> (<strong>Varsovia, 1943</strong>) y en <strong>campos</strong> (<strong>Treblinka, Sobibor, Auschwitz</strong>).</li>
+<li><strong>Resistencia espiritual y cultural</strong> <button class="g" data-t="resistencia espiritual" aria-label="Glosario: resistencia espiritual">?</button>. Organizaron <strong>escuelas clandestinas</strong>, <strong>archivos secretos</strong> (<strong>Oneg Shabbat</strong> <button class="g" data-t="Oneg Shabbat" aria-label="Glosario: Oneg Shabbat">?</button>) y <strong>ayuda mutua</strong>.</li>
+</ul>
+<h4 id="justos-entre-las-naciones">Justos entre las Naciones</h4>
+<p>Los <strong>Justos entre las Naciones</strong> [<a href="#justos-entre-las-naciones">Justos entre las Naciones</a>] son las <strong>personas no judías que arriesgaron su vida para salvar a perseguidos sin pedir nada a cambio</strong>.</p>
+<div class="ficha fila" style="--n:3"><figure class=""><img alt="Retrato fotográfico de Oskar Schindler" loading="lazy" src="img/retrato-schindler.jpg"/><figcaption><b>¿Quién?</b>Oskar Schindler, Justo entre las Naciones<small>Wikimedia Commons · dominio público</small></figcaption></figure><figure class=""><img alt="Retrato fotográfico de Irena Sendler" loading="lazy" src="img/retrato-sendler.jpg"/><figcaption><b>¿Quién?</b>Irena Sendler, Justa entre las Naciones<small>Wikimedia Commons · dominio público</small></figcaption></figure><figure class=""><img alt="Retrato fotográfico de Ángel Sanz Briz" loading="lazy" src="img/retrato-sanz-briz.jpg"/><figcaption><b>¿Quién?</b>Ángel Sanz Briz, el «Ángel de Budapest»<small>Wikimedia Commons · licencia del Nationaal Archief (CC0)</small></figcaption></figure></div>
+
+
+<p>Algunos ejemplos son <strong>Oskar Schindler</strong>, <strong>Irena Sendler</strong> o el diplomático español <strong>Ángel Sanz Briz</strong>, que <strong>salvó a más de 5000 judíos en Budapest</strong>.</p>
+<blockquote class="key">
+<p><strong>💡 Idea clave</strong> El genocidio fue posible gracias a muchos <strong>colaboradores</strong> y al <strong>silencio</strong> de la mayoría. Pero también hubo <strong>resistencia</strong> de los propios judíos y personas, los <strong>Justos</strong>, que se jugaron la vida por salvar a otros.</p>
+</blockquote>
+<blockquote>
+<p><strong>🤔 Para pensar</strong> Miedo, antisemitismo o indiferencia: ¿cuál de estas tres razones del silencio te parece más difícil de entender? ¿Qué diferencia había entre quienes callaron y los Justos entre las Naciones?</p>
+</blockquote>
+<blockquote>
+<p><strong>🧩 ¿Quién hizo qué?</strong> Clasifica cada persona o hecho en su grupo: colaboradores, resistencia o justos.</p>
+</blockquote>
+<div class="w" data-w="actitudes"></div>
+<div class="w" data-w="quiz" data-ap="3"></div><div class="w" data-w="recursos" data-ap="3"></div></div></div></section>
+<section class="ap band" id="ap4"><div class="wrap"><h2><span class="n">4.</span>Consecuencias y legado</h2><div class="read"><blockquote>
+<p><strong>🎯 En este apartado vas a descubrir…</strong></p>
+<ul>
+<li>Qué ejércitos liberaron los campos y cuándo.</li>
+<li>En qué situación quedaron los supervivientes.</li>
+<li>Qué fueron los Juicios de Núremberg y qué conceptos nuevos dejaron.</li>
+<li>Por qué sigue siendo importante estudiar el Holocausto hoy.</li>
+</ul>
+</blockquote>
+<h3 id="liberación-justicia-y-memoria-histórica">Liberación, justicia y memoria histórica</h3>
+<h4 id="el-fin-de-los-campos-19441945">El fin de los campos (1944–1945)</h4>
+<p>Las <strong>tropas soviéticas, estadounidenses y británicas</strong> liberaron los campos y <strong>descubrieron la magnitud del horror</strong>. A partir de <strong>1944</strong>, las fuerzas aliadas fueron liberando los campos así:</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th class="c-media">Ejército</th>
+<th>Campos liberados</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="c-media"><strong>Ejército soviético</strong></td>
+<td>• <strong>Majdanek</strong>, julio de 1944.<br/>• <strong>Belzec, Sobibor y Treblinka</strong>, durante el verano de 1944.<br/>• <strong>Auschwitz</strong>, enero de 1945.<br/>• <strong>Stutthof, Sachsenhausen y Ravensbrück</strong>, primavera de 1945.</td>
+</tr>
+<tr class="even">
+<td class="c-media"><strong>Ejército estadounidense</strong></td>
+<td>• <strong>Buchenwald</strong>, 11 de abril de 1945.<br/>• <strong>Dora-Mittelbau, Flossenbürg, Dachau y Mauthausen</strong>.</td>
+</tr>
+<tr class="odd">
+<td class="c-media"><strong>Ejército británico</strong></td>
+<td>• <strong>Neuengamme y Bergen-Belsen</strong>, a mediados de abril de 1945.</td>
+</tr>
+</tbody>
+</table></div>
+<p>La liberación no acabó con el sufrimiento: los <strong>supervivientes</strong> se encontraron <strong>sin familia, sin hogar</strong> y con <strong>graves secuelas físicas y psicológicas</strong>.</p>
+<blockquote>
+<p><strong>🖼️ Espacio documental: imágenes</strong> Estas imágenes recogen el momento en que los aliados fueron liberando los campos.</p>
+</blockquote>
+<div class="w" data-w="galeria-liberacion"></div>
+<h4 id="los-juicios-de-núremberg-19451946">Los Juicios de Núremberg (1945–1946)</h4>
+<p>Los <strong>Juicios de Núremberg</strong> <button class="g" data-t="Juicios de Núremberg" aria-label="Glosario: Juicios de Núremberg">?</button> fueron un <strong>tribunal militar internacional</strong> que juzgó a <strong>24 altos dirigentes nazis</strong>. Su importancia va mucho más allá de esas condenas:</p>
+<ul>
+<li>Se definió <strong>por primera vez en el derecho internacional</strong> el concepto de <strong>«crimen contra la humanidad»</strong> <button class="g" data-t="crimen contra la humanidad" aria-label="Glosario: crimen contra la humanidad">?</button>.</li>
+<li>Más tarde, en <strong>1948</strong>, la <strong>ONU</strong> <button class="g" data-t="ONU" aria-label="Glosario: ONU">?</button> aprobó la <strong>Convención contra el Genocidio</strong> <button class="g" data-t="Convención contra el Genocidio" aria-label="Glosario: Convención contra el Genocidio">?</button>.</li>
+</ul>
+<blockquote class="key">
+<p><strong>💡 Idea clave</strong> Después del horror llegó la <strong>justicia</strong>: en Núremberg se juzgó a los dirigentes nazis y nació, en el derecho internacional, el concepto de <strong>crimen contra la humanidad</strong>.</p>
+</blockquote>
+<h4 id="por-qué-estudiar-el-holocausto-hoy">¿Por qué estudiar el Holocausto hoy?</h4>
+<p>Quizá te preguntes por qué estudiamos algo que ocurrió hace tantas décadas. Hay varias razones:</p>
+<ul>
+<li><strong>Para recordar a las víctimas.</strong> El <strong>27 de enero</strong> es el <strong>Día Internacional de Conmemoración en Memoria de las Víctimas del Holocausto</strong>, porque es el <strong>aniversario de la liberación de Auschwitz</strong>.</li>
+<li><strong>Para entender los peligros.</strong> El Holocausto demuestra <strong>hasta dónde pueden llegar los discursos de odio</strong> <button class="g" data-t="discurso de odio" aria-label="Glosario: discurso de odio">?</button>, el <strong>racismo</strong> y la <strong>pérdida de valores democráticos</strong> en <strong>sociedades modernas</strong>.</li>
+<li><strong>Para asumir responsabilidades.</strong> La <strong>obediencia ciega no exime de responsabilidad moral</strong>: <strong>cada decisión individual cuenta</strong> frente a la injusticia.</li>
+<li><strong>Por compromiso ciudadano.</strong> Como dice la frase: <em>«Quien olvida su historia está condenado a repetirla»</em>. Por eso es tan importante la <strong>memoria histórica</strong> <button class="g" data-t="memoria histórica" aria-label="Glosario: memoria histórica">?</button>.</li>
+</ul>
+<blockquote>
+<p><strong>🤔 Para pensar</strong> «Cada decisión individual cuenta frente a la injusticia». Piensa en los funcionarios y ferroviarios del apartado anterior y en los Justos entre las Naciones. ¿Cómo se aplica esta idea a cada uno de ellos?</p>
+</blockquote>
+<div class="w" data-w="quiz" data-ap="4"></div><div class="w" data-w="recursos" data-ap="4"></div></div></div></section>
+<section class="ap band esp" id="apactividades"><div class="wrap"><p class="espk">Sección especial</p><h2>Propuesta de trabajo en clase</h2><div class="read"><h3 id="actividades-de-análisis-y-reflexión-histórica">Actividades de análisis y reflexión histórica</h3>
+<p>Ahora te toca a ti. Estas cuatro actividades te ayudarán a repasar el tema y a reflexionar sobre él.</p>
+<h4 id="línea-del-tiempo">1. Línea del tiempo</h4>
+<p>Ordena cronológicamente estos acontecimientos: <strong>Conferencia de Wannsee</strong>, <strong>Leyes de Núremberg</strong>, <strong>Liberación de Auschwitz</strong>, <strong>Noche de los Cristales Rotos</strong> y la <strong>creación del Gueto de Varsovia</strong> (fase 2).</p>
+<h4 id="análisis-de-conceptos">2. Análisis de conceptos</h4>
+<p>Explica con tus palabras la <strong>diferencia entre un campo de concentración y un campo de exterminio</strong>, poniendo un <strong>ejemplo de cada uno</strong>.</p>
+<h4 id="investigación-breve">3. Investigación breve</h4>
+<p>Busca información sobre <strong>Ángel Sanz Briz</strong> o sobre los <strong>republicanos españoles en Mauthausen</strong> y redacta un <strong>breve informe de 10 líneas</strong>.</p>
+<h4 id="debate-en-grupo">4. Debate en grupo</h4>
+<p><strong>¿Qué papel jugaron la propaganda y el silencio de la mayoría de la sociedad para que el genocidio fuera posible?</strong></p>
+<blockquote>
+<p><strong>📚 Bibliografía para investigar</strong></p>
+<ul>
+<li>https://es.wikipedia.org/wiki/Holocausto</li>
+<li>https://www.ushmm.org/es/holocaust-encyclopedia</li>
+<li>www.myt.org.mx/memoria/holocausto.html</li>
+</ul>
+</blockquote>
+<div class="w" data-w="ordena" data-ap="actividades"></div><div class="w" data-w="quiz" data-ap="actividades"></div><div class="w" data-w="recursos" data-ap="actividades"></div></div></div></section>
+<section class="ap band" id="repaso"><div class="wrap">
+  <h2>Repaso final</h2>
+  <div class="read">
+    <p>Pon a prueba todo el módulo con 15 preguntas al azar y repasa los conceptos con las tarjetas.</p>
+    <div class="w" id="repasoq"></div>
+    <h3>Tarjetas de estudio</h3>
+    <p class="hint">Toca una tarjeta para ver la definición. Intenta recordarla antes de girarla.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+  
+</div></section>
+<section class="ap band" id="glos"><div class="wrap">
+  <h2>Glosario</h2>
+  <p class="ext"><span class="tag f">Del libro</span> definición tomada del libro de texto · <span class="tag a">Ampliación</span> explicación añadida para ayudarte a entender</p>
+  <input id="gq" type="search" placeholder="Buscar un término…" aria-label="Buscar en el glosario">
+  <dl id="gl"></dl>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Versión interactiva basada en el material de clase. La referencia para el examen es el contenido de cada apartado; los recursos externos y las «Ampliaciones» del glosario son complementarios. Las imágenes son las seleccionadas en el material de clase.<details class="creditos"><summary>Créditos de las imágenes</summary><ul><li><strong>Joseph Goebbels, ministro de propaganda nazi</strong>: Sandau, 1942. Bundesarchiv, Bild 183-1989-0821-502 / CC BY-SA 3.0 DE. Vía Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1989-0821-502,_Joseph_Goebbels.jpg" target="_blank" rel="noopener">fuente</a></li><li><strong>Ángel Sanz Briz, el «Ángel de Budapest»</strong>: Wikimedia Commons, archivo «Ángel_Sanz_Briz_1969_(cropped).jpg», Rob Mieremet / Anefo, 1969, licencia del Nationaal Archief (CC0) · <a href="https://commons.wikimedia.org/wiki/File:Ángel_Sanz_Briz_1969_(cropped).jpg" target="_blank" rel="noopener">fuente</a></li><li><strong>Reinhard Heydrich, presidió la Conferencia de Wannsee</strong>: Wikimedia Commons, archivo «Bundesarchiv_Bild_146-1969-054-16,_Reinhard_Heydrich.jpg», Bundesarchiv, 1940, CC BY-SA 3.0 DE · <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1969-054-16,_Reinhard_Heydrich.jpg" target="_blank" rel="noopener">fuente</a></li><li><strong>Oskar Schindler, Justo entre las Naciones</strong>: Wikimedia Commons, archivo «Schindler,_Oskar.jpg», autor desconocido, dominio público · <a href="https://commons.wikimedia.org/wiki/File:Schindler,_Oskar.jpg" target="_blank" rel="noopener">fuente</a></li><li><strong>Irena Sendler, Justa entre las Naciones</strong>: Wikimedia Commons, archivo «Irena_Sendlerowa_1942.jpg», autor desconocido, 1942, dominio público · <a href="https://commons.wikimedia.org/wiki/File:Irena_Sendlerowa_1942.jpg" target="_blank" rel="noopener">fuente</a></li></ul></details></div></footer>
+<div id="pop" hidden role="dialog" aria-live="polite"><button class="x" aria-label="Cerrar">×</button><span class="tag"></span><h5></h5><p></p></div>
+
+<script>
+const DATA={"id": "m3-holocausto", "apartados": [{"id": "1", "corto": "Definición y contexto"}, {"id": "2", "corto": "Evolución histórica"}, {"id": "3", "corto": "Actitudes ante el genocidio"}, {"id": "4", "corto": "Consecuencias y legado"}, {"id": "actividades", "esp": true, "abrev": "A", "corto": "Propuesta de trabajo"}], "timeline": {"titulo": "Cronología del Holocausto (1933-1948)", "desde": 1932.6, "hasta": 1949.2, "marcas": [1933, 1935, 1938, 1941, 1943, 1945, 1948], "carriles": [{"nombre": "Exclusión y guetos", "eventos": [{"anio": 1933.3, "fecha": "1933", "texto": "Boicot a los comercios judíos y expulsión de los funcionarios judíos.", "ap": "2"}, {"anio": 1935.7, "fecha": "Septiembre de 1935", "texto": "Leyes de Núremberg: los judíos pierden la ciudadanía alemana.", "ap": "2"}, {"anio": 1938.85, "fecha": "9-10 de noviembre de 1938", "texto": "Noche de los Cristales Rotos.", "ap": "2"}, {"anio": 1939.7, "fecha": "1939-1941", "texto": "Fase 2: invasión de Polonia y creación de guetos cerrados (Varsovia, Lodz).", "ap": "2", "hasta": 1941.5}]}, {"nombre": "Exterminio y resistencia", "eventos": [{"anio": 1941.5, "fecha": "1941", "texto": "Invasión de la URSS: fusilamientos masivos de los Einsatzgruppen.", "ap": "2"}, {"anio": 1942.05, "fecha": "20 de enero de 1942", "texto": "Conferencia de Wannsee: se coordina la «Solución Final».", "ap": "2"}, {"anio": 1943.3, "fecha": "Abril-mayo de 1943", "texto": "Levantamiento del Gueto de Varsovia.", "ap": "3", "hasta": 1943.42}]}, {"nombre": "Liberación y justicia", "eventos": [{"anio": 1944.55, "fecha": "Julio de 1944", "texto": "El ejército soviético libera Majdanek.", "ap": "4"}, {"anio": 1945.07, "fecha": "27 de enero de 1945", "texto": "El Ejército Rojo libera Auschwitz.", "ap": "4"}, {"anio": 1945.28, "fecha": "11 de abril de 1945", "texto": "El ejército estadounidense libera Buchenwald.", "ap": "4"}, {"anio": 1945.75, "fecha": "1945-1946", "texto": "Juicios de Núremberg.", "ap": "4", "hasta": 1946.8}, {"anio": 1948.5, "fecha": "1948", "texto": "La ONU aprueba la Convención contra el Genocidio.", "ap": "4"}]}]}, "mapas": null, "goebbels": null, "programa": null, "ordena": {"actividades": {"titulo": "Actividad 1: línea del tiempo", "ayuda": "Ordena cronológicamente estos cinco hechos, del más antiguo al más reciente.", "eventos": [{"fecha": "Septiembre de 1935", "texto": "Leyes de Núremberg"}, {"fecha": "9-10 de noviembre de 1938", "texto": "Noche de los Cristales Rotos"}, {"fecha": "Fase 2 (1939–1941)", "texto": "Creación del Gueto de Varsovia"}, {"fecha": "20 de enero de 1942", "texto": "Conferencia de Wannsee"}, {"fecha": "27 de enero de 1945", "texto": "Liberación de Auschwitz"}]}}, "comparativa": null, "pares": {"victimas": {"titulo": "¿Quiénes fueron las víctimas?", "ayuda": "Toca un colectivo y después lo que sufrió.", "fin": "Correcto. Recordar a cada colectivo de víctimas es parte de la memoria del Holocausto.", "pares": [["Población judía", "Principal objetivo del exterminio total: unos 6 millones de víctimas"], ["Pueblo gitano (romaní y sinti)", "Persecución racial conocida como Porrajmos: entre 250 000 y 500 000 asesinados"], ["Personas con discapacidad física o mental", "Programa «Aktion T4» de eutanasia forzosa"], ["Republicanos españoles", "Cerca de 9000 deportados, principalmente a Mauthausen"]]}}, "clasifica": {"fases": {"titulo": "¿En qué fase ocurrió?", "columnas": ["Fase 1 · 1933–1938", "Fase 2 · 1939–1941", "Fase 3 · 1941–1944", "Fase 4 · 1944–1945"], "items": [["Boicot a los comercios judíos", 0], ["Leyes de Núremberg", 0], ["Noche de los Cristales Rotos", 0], ["Invasión de Polonia", 1], ["Creación de guetos cerrados (Varsovia, Lodz)", 1], ["Obligación de llevar la estrella amarilla de David", 1], ["Fusilamientos masivos de los Einsatzgruppen", 2], ["Conferencia de Wannsee", 2], ["Deportación en trenes de ganado a campos de exterminio", 2], ["Evacuación forzada de los campos hacia Alemania", 3], ["Liberación de Auschwitz por el Ejército Rojo", 3], ["Juicios de Núremberg", 3]]}, "campos": {"titulo": "¿Concentración o exterminio?", "columnas": ["Campo de concentración", "Campo de exterminio"], "items": [["Dachau", 0], ["Buchenwald", 0], ["Mauthausen", 0], ["Chelmno", 1], ["Belzec", 1], ["Sobibor", 1], ["Treblinka", 1], ["Majdanek", 1], ["Auschwitz-Birkenau", 1]]}, "actitudes": {"titulo": "Verdugos, resistentes y salvadores", "columnas": ["Colaboradores y pasividad", "Resistencia judía", "Justos entre las Naciones"], "items": [["El Gobierno de la Francia de Vichy", 0], ["Funcionarios, ferroviarios y policías al servicio del exterminio", 0], ["El silencio de la mayoría por miedo, antisemitismo o indiferencia", 0], ["El levantamiento del Gueto de Varsovia (1943)", 1], ["Los levantamientos en Treblinka, Sobibor y Auschwitz", 1], ["Escuelas clandestinas y el archivo secreto Oneg Shabbat", 1], ["Oskar Schindler", 2], ["Irena Sendler", 2], ["Ángel Sanz Briz", 2]]}}, "visor": {}, "galerias": {"galeria-guetos": {"titulo": "Imágenes: la vida en los guetos", "fotos": [{"img": "img/p07-1.jpg", "pie": "Insignia amarilla. Introducida en la Polonia ocupada desde 1939, a partir de 1941 fue obligatorio para los judíos alemanes y austríacos llevar una estrella amarilla con la inscripción Jude («judío» en alemán), escrita en caracteres que imitan el hebreo.", "alt": "Estrella de David amarilla de tela con la palabra Jude"}, {"img": "img/p08-1.jpg", "pie": "El gueto de Varsovia en 1942.", "alt": "Tranvía en una calle junto a una pasarela de madera elevada"}, {"img": "img/p08-2.jpg", "pie": "El gueto de Varsovia en 1942.", "alt": "Calle cortada por un muro, con una pasarela elevada sobre ella"}, {"img": "img/p08-3.jpg", "pie": "El gueto de Varsovia en 1942.", "alt": "Gente cruzando una pasarela de madera sobre una calle"}, {"img": "img/p09-1.jpg", "pie": "Vaciamiento del gueto de Cracovia. Familias judías se dirigen a la estación ferroviaria de Prokocim para su «reasentamiento», palabra con la que los nazis disfrazaban la deportación. Su destino: Auschwitz, marzo de 1943.", "alt": "Grupo de personas con bultos caminando por una calle"}]}, "galeria-wannsee": {"titulo": "Imágenes: Wannsee y el mapa de la persecución", "fotos": [{"img": "img/p11-1.jpg", "pie": "Lista de los judíos europeos utilizada en la Conferencia de Wannsee.", "alt": "Documento mecanografiado expuesto en una vitrina"}, {"img": "img/p11-2.jpg", "pie": "Edificio donde se celebró la Conferencia de Wannsee, cerca de Berlín (20 de enero de 1942).", "alt": "Mansión con jardín delantero"}, {"img": "img/p12-1.jpg", "pie": "Mapa que muestra la ubicación de todos los campos de exterminio, la mayoría de los campos de concentración, campos de trabajo, prisiones, guetos, las principales rutas de deportación y los lugares de masacres.", "alt": "Mapa de Europa con campos, guetos y rutas de deportación"}, {"img": "img/p13-1.jpg", "pie": "Infografía sobre los campos de exterminio nazis y el número de víctimas de cada uno. Sus cifras varían según las fuentes: para estudiar, usa los datos del texto del apartado.", "alt": "Infografía con un mapa y círculos rojos de distintos tamaños sobre los campos de exterminio"}, {"img": "img/p14-1.jpg", "pie": "Mapa del Holocausto judío en Europa, 1939-1945. Muestra el porcentaje de judíos muertos en cada país al terminar la Segunda Guerra Mundial en relación con la población judía que había al inicio de la guerra.", "alt": "Mapa de Europa coloreado según el porcentaje de población judía asesinada"}]}, "galeria-auschwitz": {"titulo": "Imágenes: Auschwitz-Birkenau", "aviso": "Algunas de estas fotografías muestran la realidad de los campos y pueden resultar duras. Míralas con calma y con respeto hacia las víctimas.", "fotos": [{"img": "img/p15-1.jpg", "pie": "Entrada del campo de Auschwitz I con la frase «Arbeit macht frei» («El trabajo os hará libres»), un lema engañoso de los nazis colocado sobre la puerta.", "alt": "Puerta de hierro con un letrero metálico sobre la entrada del campo"}, {"img": "img/p16-1.jpg", "pie": "«Auschwitz-Birkenau», 1940-1945. La puerta que se ve es la entrada de Auschwitz I.", "alt": "Entrada del campo con letrero de hierro y barracones al fondo"}, {"img": "img/p17-1.jpg", "pie": "Barracones y alambradas de Auschwitz.", "alt": "Edificios de ladrillo detrás de una alambrada sostenida por postes de hormigón"}, {"img": "img/p18-1.jpg", "pie": "Crematorios de Auschwitz I. Se cree que se incineraban cerca de 350 cadáveres al día. En cada carro se colocaban 2 o 3 cuerpos a la vez.", "alt": "Hornos crematorios de ladrillo con carros metálicos delante"}, {"img": "img/p19-1.jpg", "pie": "Vista aérea actual de Auschwitz-Birkenau.", "alt": "Vista aérea de un gran recinto con hileras de barracones y la torre de entrada"}, {"img": "img/p20-1.jpg", "pie": "Vagón como los que llegaban a Auschwitz procedentes de los guetos de Europa.", "alt": "Vagón de mercancías de madera sobre una vía"}, {"img": "img/p20-2.jpg", "pie": "Vagón como los que llegaban a Auschwitz procedentes de los guetos de Europa.", "alt": "Personas con equipaje junto a vagones de tren"}, {"img": "img/p21-1.jpg", "pie": "Vías de llegada a Auschwitz donde se hacían los recuentos.", "alt": "Vías de tren que llevan hasta el edificio de entrada de Birkenau"}, {"img": "img/p22-1.jpg", "pie": "Panorámica del campo de Auschwitz-Birkenau.", "alt": "Vista panorámica de una explanada con una vía de tren en el centro"}, {"img": "img/p23-1.jpg", "pie": "Foto tomada durante una incursión de bombardeo sobre las industrias químicas I.G. Farben (Auschwitz III). El campo que se ve en la foto es Auschwitz-Birkenau (Auschwitz II). En la parte superior izquierda se observan bombas de 500 libras cayendo, dirigidas hacia las fábricas de I.G. Farben, situadas al este.", "alt": "Fotografía aérea en blanco y negro de un campo con hileras de barracones"}, {"img": "img/p24-1.jpg", "pie": "Fotografía aérea de Auschwitz-Birkenau con sus distintas zonas señaladas.", "alt": "Fotografía aérea en blanco y negro del campo con rótulos sobre sus zonas"}, {"img": "img/p25-1.jpg", "pie": "Llegada de un convoy de judíos a la terminal ferroviaria de Auschwitz-Birkenau. Al fondo, a izquierda y derecha, las chimeneas de los crematorios II y III, junto a las que se encontraban las cámaras de gas. Según el superviviente Primo Levi: «En menos de 10 minutos todos los que éramos hombres útiles estuvimos reunidos en un grupo. Lo que fue de los demás, de las mujeres, de los niños, de los viejos, no pudimos saberlo... casi nadie pudo despedirse de ellos. Los vimos... en el extremo del andén... desaparecieron así en un instante...».", "alt": "Multitud en un andén junto a un tren de mercancías"}, {"img": "img/p26-1.jpg", "pie": "Un transporte de judíos húngaros se pone en fila para la selección en el campo de exterminio de Auschwitz (mayo de 1944).", "alt": "Larga fila de personas en un andén vigiladas por soldados"}, {"img": "img/p27-1.jpg", "pie": "«Selección» de judíos húngaros en la rampa de la muerte, Auschwitz II (Polonia), mayo-junio de 1944.", "alt": "Multitud de personas en la rampa de llegada del campo"}, {"img": "img/p28-1.jpg", "pie": "Barracones de Auschwitz-Birkenau.", "alt": "Interior de un barracón con literas de madera de tres pisos"}, {"img": "img/p28-2.jpg", "pie": "Barracones de Auschwitz-Birkenau.", "alt": "Prisioneros muy delgados en literas de madera"}, {"img": "img/p28-3.jpg", "pie": "Barracones de Auschwitz-Birkenau.", "alt": "Barracones de madera en el exterior del campo"}, {"img": "img/p28-4.jpg", "pie": "Barracones de Auschwitz-Birkenau.", "alt": "Letrinas colectivas de un barracón"}, {"img": "img/p29-1.jpg", "pie": "Esta lata contenía piedrecillas impregnadas de gas Zyklon B. Se abrían 4 de ellas y se vertía su contenido por unos orificios en la cámara de gas. En pocos minutos morían hasta tres mil personas.", "alt": "Lata metálica y piedrecillas blancas en una vitrina"}, {"img": "img/p30-1.jpg", "pie": "Vista desde el sureste del crematorio IV a mediados de abril de 1943, poco después de su puesta en funcionamiento oficial.", "alt": "Edificio alargado de ladrillo con dos chimeneas"}, {"img": "img/p31-1.jpg", "pie": "Plano de la cámara de gas y el crematorio III de Auschwitz-Birkenau.", "alt": "Plano del edificio de la cámara de gas y el crematorio, con leyenda numerada"}, {"img": "img/p31-2.jpg", "pie": "Plano de la cámara de gas y el crematorio III de Auschwitz-Birkenau.", "alt": "Dibujo técnico en sección del crematorio, con leyenda"}, {"img": "img/p32-1.jpg", "pie": "Restos del crematorio 3 en Auschwitz-Birkenau.", "alt": "Ruinas de ladrillo y hormigón de un edificio derribado"}]}, "galeria-liberacion": {"titulo": "Imágenes: la liberación de los campos", "aviso": "Estas fotografías muestran a los supervivientes y lo que encontraron los ejércitos aliados. Pueden resultar duras.", "fotos": [{"img": "img/p35-1.jpg", "pie": "A partir de 1944 las fuerzas aliadas fueron liberando los campos.", "alt": "Soldado aliado inclinado ante la boca de un horno crematorio"}, {"img": "img/p35-2.jpg", "pie": "A partir de 1944 las fuerzas aliadas fueron liberando los campos.", "alt": "Prisioneros liberados tumbados en literas de madera"}, {"img": "img/p35-3.jpg", "pie": "A partir de 1944 las fuerzas aliadas fueron liberando los campos.", "alt": "Superviviente muy delgado, con pantalón de rayas, junto a soldados aliados y otros prisioneros"}, {"img": "img/p35-4.jpg", "pie": "A partir de 1944 las fuerzas aliadas fueron liberando los campos.", "alt": "Soldados aliados junto a prisioneros con uniforme de rayas"}]}}, "glosario": [{"termino": "Holocausto", "apartados": ["1"], "origen": "fuente", "definicion": "Genocidio planificado y ejecutado por el Estado nazi alemán y sus colaboradores entre 1933 y 1945. Supuso el asesinato sistemático e industrializado de seis millones de judíos europeos, dos tercios de la población judía de Europa."}, {"termino": "genocidio", "apartados": ["1"], "origen": "ampliacion", "definicion": "Exterminio, o intento de exterminio, de un grupo humano por motivos de nacionalidad, etnia, raza o religión. Es uno de los crímenes más graves que existen."}, {"termino": "Shoá", "apartados": ["1"], "origen": "fuente", "definicion": "Nombre que recibe el Holocausto en hebreo. Significa «la Catástrofe»."}, {"termino": "antisemitismo", "apartados": ["1"], "origen": "fuente", "definicion": "Prejuicio u odio contra los judíos. El antisemitismo racial de los nazis consideraba a los judíos una «raza inferior» y una amenaza biológica para la supuesta «raza aria»."}, {"termino": "nacionalismo", "apartados": ["1"], "origen": "ampliacion", "definicion": "Ideología que defiende la nación propia como valor principal. En su forma extrema, como en el nazismo, considera la propia nación superior a las demás y rechaza a quienes no considera parte de ella."}, {"termino": "darwinismo social", "apartados": ["1"], "origen": "ampliacion", "definicion": "Idea sin base científica que aplicaba a las sociedades la teoría de la evolución de Darwin: sostenía que los pueblos o «razas» más fuertes debían imponerse a los más débiles. Se utilizó para justificar el racismo y la persecución."}, {"termino": "propaganda", "apartados": ["1"], "origen": "ampliacion", "definicion": "Difusión organizada de mensajes para influir en lo que piensa la gente y ganar apoyos para una idea, un partido o un líder. A diferencia de la publicidad, que busca vender un producto, la propaganda busca convencer políticamente."}, {"termino": "Porrajmos", "apartados": ["1"], "origen": "fuente", "definicion": "Nombre de la persecución racial que sufrió el pueblo gitano (romaní y sinti) bajo el régimen nazi. Entre 250 000 y 500 000 personas fueron asesinadas."}, {"termino": "Aktion T4", "apartados": ["1"], "origen": "fuente", "definicion": "Programa nazi de eutanasia forzosa del que fueron víctimas las personas con discapacidad física o mental."}, {"termino": "Leyes de Núremberg", "apartados": ["2"], "origen": "fuente", "definicion": "Leyes aprobadas por los nazis en septiembre de 1935 que retiraron a los judíos la ciudadanía alemana con plenos derechos y prohibieron los matrimonios y las relaciones entre judíos y alemanes no judíos. Definían como judío a quien tuviera tres o cuatro abuelos judíos y les prohibían ejercer la medicina, la abogacía o la docencia, o tener negocios."}, {"termino": "Noche de los Cristales Rotos", "apartados": ["2"], "origen": "fuente", "definicion": "Pogromo organizado por las SA y las SS en toda Alemania y Austria el 9 y 10 de noviembre de 1938: se incendiaron más de 1400 sinagogas, se saquearon unas 7500 tiendas judías y unos 30 000 hombres judíos fueron enviados a campos de concentración. Marcó el paso de la discriminación legal a la violencia física abierta."}, {"termino": "pogromo", "apartados": ["2"], "origen": "fuente", "definicion": "Ataque violento contra la población judía. El de la Noche de los Cristales Rotos lo organizaron las SA y las SS, aunque el régimen quiso presentarlo como una «ira popular espontánea»."}, {"termino": "gueto", "apartados": ["2"], "origen": "fuente", "definicion": "Barrio cerrado y vigilado de una ciudad ocupada de Europa del Este, sobre todo de Polonia, donde los nazis concentraron a la población judía. Se vivía en condiciones extremas: hacinamiento, hambre, falta de medicinas y epidemias de tifus."}, {"termino": "Judenräte", "apartados": ["2"], "origen": "fuente", "definicion": "Consejos judíos mediante los que se administraban los guetos. Estaban obligados a cumplir las órdenes alemanas."}, {"termino": "Einsatzgruppen", "apartados": ["2"], "origen": "fuente", "definicion": "Escuadrones móviles de las SS que, tras la invasión de la URSS en 1941, fusilaron a más de 1,5 millones de judíos en barrancos y bosques, como Babi Yar. Por eso se habla del «Holocausto por balas»."}, {"termino": "Conferencia de Wannsee", "apartados": ["2"], "origen": "fuente", "definicion": "Reunión de altos cargos nazis celebrada cerca de Berlín el 20 de enero de 1942 y presidida por Reinhard Heydrich. En ella se coordinó la «Solución Final»: la deportación en tren de 11 millones de judíos europeos hacia centros de exterminio en Polonia."}, {"termino": "Solución Final", "apartados": ["2"], "origen": "fuente", "definicion": "Nombre que daban los nazis al exterminio de los judíos europeos. Se coordinó en la Conferencia de Wannsee (enero de 1942) y supuso la deportación en trenes de ganado hacia campos de exterminio con cámaras de gas."}, {"termino": "campo de concentración", "apartados": ["2"], "origen": "fuente", "definicion": "Campo nazi destinado al encarcelamiento y a los trabajos forzados extenuantes, con una mortalidad altísima. Algunos ejemplos son Dachau, Buchenwald y Mauthausen."}, {"termino": "campo de exterminio", "apartados": ["2"], "origen": "fuente", "definicion": "Campo nazi creado como «fábrica de muerte» para asesinar nada más llegar, en cámaras de gas, tras la selección en el andén. Algunos ejemplos son Chelmno, Belzec, Sobibor, Treblinka, Majdanek y Auschwitz-Birkenau."}, {"termino": "Zyklon B", "apartados": ["2"], "origen": "fuente", "definicion": "Gas que los nazis usaban para asesinar a los deportados en las cámaras de gas de los campos de exterminio. Se guardaba en latas con piedrecillas impregnadas de gas, que se vertían por unos orificios en la cámara; en pocos minutos morían hasta tres mil personas."}, {"termino": "Auschwitz", "apartados": ["2"], "origen": "fuente", "definicion": "Auschwitz-Birkenau, en Polonia, fue el mayor complejo de exterminio nazi: allí fueron asesinadas más de 1,1 millones de personas. El Ejército Rojo lo liberó el 27 de enero de 1945, fecha en la que hoy se recuerda a las víctimas del Holocausto."}, {"termino": "colaboracionismo", "apartados": ["3"], "origen": "ampliacion", "definicion": "Cooperación con un ejército o una potencia enemiga que ocupa el propio país. Un Estado o una persona colaboracionista ayuda al ocupante."}, {"termino": "Francia de Vichy", "apartados": ["3"], "origen": "ampliacion", "definicion": "Régimen francés dirigido por el mariscal Pétain, con sede en la ciudad de Vichy, que se formó tras la derrota de Francia ante Alemania en 1940. Colaboró con la Alemania nazi, también en la deportación de judíos."}, {"termino": "resistencia armada", "apartados": ["3"], "origen": "fuente", "definicion": "Lucha con armas de los judíos contra la persecución nazi. Hubo levantamientos en guetos, como el de Varsovia (1943), y en campos, como Treblinka, Sobibor y Auschwitz."}, {"termino": "resistencia espiritual", "apartados": ["3"], "origen": "fuente", "definicion": "Resistencia judía sin armas, también llamada cultural: organizar escuelas clandestinas, crear archivos secretos, como Oneg Shabbat, y ayudarse unos a otros."}, {"termino": "Oneg Shabbat", "apartados": ["3"], "origen": "fuente", "definicion": "Archivo secreto creado por judíos perseguidos como forma de resistencia espiritual y cultural."}, {"termino": "Justos entre las Naciones", "apartados": ["3"], "origen": "fuente", "definicion": "Personas no judías que arriesgaron su vida para salvar a perseguidos sin pedir nada a cambio. Entre ellas, Oskar Schindler, Irena Sendler y el diplomático español Ángel Sanz Briz, que salvó a más de 5000 judíos en Budapest."}, {"termino": "Juicios de Núremberg", "apartados": ["4"], "origen": "fuente", "definicion": "Tribunal militar internacional que, entre 1945 y 1946, juzgó a 24 altos dirigentes nazis. Condenó crímenes contra la humanidad, un concepto que se definió entonces por primera vez en el derecho internacional."}, {"termino": "crimen contra la humanidad", "apartados": ["4"], "origen": "ampliacion", "definicion": "Delito muy grave que consiste en atacar de forma generalizada o sistemática a la población civil, por ejemplo mediante asesinatos, exterminio, deportaciones o persecuciones por motivos políticos, raciales o religiosos."}, {"termino": "ONU", "apartados": ["4"], "origen": "ampliacion", "definicion": "Organización de las Naciones Unidas, creada en 1945 para mantener la paz y la seguridad internacionales, proteger los derechos humanos e impulsar la cooperación entre países."}, {"termino": "Convención contra el Genocidio", "apartados": ["4"], "origen": "ampliacion", "definicion": "Tratado internacional aprobado por la ONU en 1948 que define el genocidio como delito y obliga a los países firmantes a prevenirlo y castigarlo."}, {"termino": "discurso de odio", "apartados": ["4"], "origen": "ampliacion", "definicion": "Mensajes que desprecian, humillan o animan a discriminar o atacar a personas o grupos por su origen, religión, orientación sexual, discapacidad u otras características."}, {"termino": "memoria histórica", "apartados": ["4"], "origen": "ampliacion", "definicion": "Recuerdo y estudio colectivo del pasado, sobre todo de sus episodios de violencia y represión, para honrar a las víctimas, conocer la verdad y evitar que se repitan."}], "preguntas": [{"apartado": "1", "pregunta": "Según la definición histórica, ¿qué proporción de la población judía de Europa fue asesinada en el Holocausto?", "opciones": ["Un tercio", "La mitad", "Dos tercios", "Una cuarta parte"], "correcta": 2, "explicacion": "El asesinato sistemático e industrializado de seis millones de judíos europeos supuso dos tercios de la población judía de Europa. Recuerda que fue un genocidio planificado y ejecutado por el Estado nazi y sus colaboradores."}, {"apartado": "1", "pregunta": "¿Qué significa Shoá, el nombre hebreo del Holocausto?", "opciones": ["«La Catástrofe»", "«La Solución Final»", "«La Liberación»", "«El Gueto»"], "correcta": 0, "explicacion": "En hebreo el Holocausto se denomina Shoá, que significa «la Catástrofe». La «Solución Final» es el nombre nazi del plan de exterminio coordinado en Wannsee."}, {"apartado": "1", "pregunta": "¿En qué consistía el antisemitismo racial de los nazis?", "opciones": ["En rechazar a los judíos solo por practicar una religión distinta", "En considerar a los judíos una «raza inferior» y una amenaza biológica para la supuesta «raza aria»", "En exigir a los judíos que se convirtieran al cristianismo para conservar sus derechos", "En expulsar a los judíos de Alemania sin perseguirlos en otros países"], "correcta": 1, "explicacion": "Los nazis veían a los judíos como una «raza inferior» y una amenaza biológica para la supuesta «raza aria». Por eso, después, las Leyes de Núremberg los definieron por sus abuelos y no por su religión."}, {"apartado": "1", "pregunta": "¿Para qué utilizó el régimen nazi la propaganda dirigida por Joseph Goebbels?", "opciones": ["Para informar a la población alemana de lo que ocurría en los campos", "Para convencer a los judíos de que se exiliaran a Estados Unidos", "Para deshumanizar a las minorías", "Para defender los valores democráticos frente al comunismo"], "correcta": 2, "explicacion": "Junto al antisemitismo racial, el nacionalismo extremo y el darwinismo social, el nazismo usó la propaganda de Goebbels para deshumanizar a las minorías. Así presentaba a esas personas como si no fueran iguales a las demás."}, {"apartado": "1", "pregunta": "¿Qué fue el programa «Aktion T4»?", "opciones": ["La persecución racial del pueblo gitano, conocida también como Porrajmos", "La deportación de unos 9000 republicanos españoles a Mauthausen", "El plan de deportación ferroviaria aprobado en Wannsee", "Un programa de eutanasia forzosa contra personas con discapacidad física o mental"], "correcta": 3, "explicacion": "Aktion T4 fue el programa de eutanasia forzosa que tuvo como víctimas a personas con discapacidad física o mental. El Porrajmos fue otra persecución, la del pueblo gitano, con entre 250 000 y 500 000 asesinados."}, {"apartado": "2", "pregunta": "Según la definición racial de las Leyes de Núremberg (1935), ¿a quién se consideraba judío?", "opciones": ["A quien practicara la religión judía en ese momento", "A quien tuviera tres o cuatro abuelos judíos, independientemente de su religión actual", "A quien hubiera nacido fuera de Alemania", "A quien llevara la estrella amarilla de David por decisión propia"], "correcta": 1, "explicacion": "Para los nazis contaba el origen, no la fe: era judío quien tuviera tres o cuatro abuelos judíos, practicara o no esa religión. Además, la Ley de Ciudadanía del Reich convirtió a los judíos en simples «súbditos»."}, {"apartado": "2", "pregunta": "¿Por qué la Noche de los Cristales Rotos fue un punto de inflexión en la persecución?", "opciones": ["Porque el régimen pasó de la discriminación legal a la violencia física abierta", "Porque fue el primer boicot a comercios judíos", "Porque en ella se coordinó la «Solución Final»", "Porque se crearon los primeros guetos de Polonia"], "correcta": 0, "explicacion": "Este pogromo, organizado por las SA y las SS en toda Alemania y Austria, marcó el paso de la discriminación legal a la violencia física abierta. Más de 1400 sinagogas fueron incendiadas y unos 30 000 hombres judíos fueron enviados a campos de concentración."}, {"apartado": "2", "pregunta": "¿Qué eran los Judenräte de los guetos?", "opciones": ["Escuadrones móviles de las SS que actuaban en la URSS", "Grupos de resistencia armada que dirigieron el levantamiento de Varsovia", "Consejos judíos obligados a cumplir las órdenes alemanas", "Tribunales aliados que juzgaron a los responsables de los guetos"], "correcta": 2, "explicacion": "Los guetos se administraban mediante los Judenräte, consejos judíos obligados a cumplir las órdenes alemanas. En guetos como el de Varsovia, con más de 400 000 personas, había hambre, falta de medicinas y epidemias de tifus."}, {"apartado": "2", "pregunta": "¿Quiénes eran los Einsatzgruppen?", "opciones": ["Los consejos judíos que gestionaban los guetos", "Escuadrones móviles de las SS que, tras invadir la URSS, fusilaron a judíos en barrancos y bosques", "Los soldados del Ejército Rojo que liberaron Auschwitz", "Los funcionarios que redactaron las Leyes de Núremberg"], "correcta": 1, "explicacion": "Los Einsatzgruppen eran escuadrones móviles de las SS que fusilaron a judíos en lugares como Babi Yar; por eso se habla del «Holocausto por balas». Después, los mandos nazis buscaron un método más rápido y barato."}, {"apartado": "2", "pregunta": "¿Qué se organizó en la Conferencia de Wannsee, presidida por Reinhard Heydrich?", "opciones": ["La retirada de la ciudadanía alemana a los judíos", "La evacuación de los campos hacia Alemania ante el avance aliado", "El boicot a los comercios judíos y la expulsión de los funcionarios", "La deportación ferroviaria de 11 millones de judíos europeos hacia centros de exterminio en Polonia"], "correcta": 3, "explicacion": "En Wannsee, una reunión de altos cargos nazis cerca de Berlín, se coordinó la «Solución Final»: la deportación en tren de 11 millones de judíos europeos hacia centros de exterminio en Polonia."}, {"apartado": "3", "pregunta": "¿Por qué se afirma que el exterminio no lo llevaron a cabo solo unos pocos?", "opciones": ["Porque requirió miles de funcionarios, ferroviarios, policías y gobiernos colaboracionistas", "Porque lo decidió la población europea en votaciones", "Porque lo ejecutaron los Judenräte sin intervención alemana", "Porque lo aprobó la ONU antes de la guerra"], "correcta": 0, "explicacion": "El genocidio necesitó a miles de funcionarios, ferroviarios y policías, y a gobiernos colaboracionistas como la Francia de Vichy, Hungría y Croacia. Piensa que cada una de esas personas tuvo su parte de responsabilidad."}, {"apartado": "3", "pregunta": "Según la fuente, ¿por qué guardó silencio la mayoría de la población europea ante el genocidio?", "opciones": ["Porque la Convención contra el Genocidio se lo impedía", "Por miedo, por antisemitismo o por indiferencia", "Porque los Justos entre las Naciones le pidieron discreción", "Porque los Juicios de Núremberg se lo prohibieron"], "correcta": 1, "explicacion": "La mayoría calló por miedo, por antisemitismo o por indiferencia. Ese silencio, junto a la colaboración de muchos, hizo posible el exterminio."}, {"apartado": "3", "pregunta": "¿Cuál de estos es un ejemplo de resistencia espiritual y cultural judía?", "opciones": ["El levantamiento del gueto de Varsovia en 1943", "Los levantamientos en los campos de Treblinka y Sobibor", "Las escuelas clandestinas y los archivos secretos de Oneg Shabbat", "El levantamiento en el campo de Auschwitz"], "correcta": 2, "explicacion": "La resistencia espiritual y cultural incluyó escuelas clandestinas, archivos secretos como Oneg Shabbat y ayuda mutua. Los levantamientos en guetos y campos fueron, en cambio, resistencia armada."}, {"apartado": "3", "pregunta": "¿A quiénes se llama Justos entre las Naciones?", "opciones": ["A los jueces del tribunal militar internacional de Núremberg", "A los judíos que dirigieron levantamientos armados en los guetos", "A los soldados aliados que liberaron los campos", "A personas no judías que arriesgaron su vida para salvar a perseguidos sin pedir nada a cambio"], "correcta": 3, "explicacion": "Los Justos entre las Naciones son personas no judías que se jugaron la vida para salvar a perseguidos sin pedir nada a cambio. Algunos ejemplos son Oskar Schindler e Irena Sendler."}, {"apartado": "3", "pregunta": "¿Qué hizo el diplomático español Ángel Sanz Briz?", "opciones": ["Salvó a más de 5000 judíos en Budapest", "Presidió la Conferencia de Wannsee", "Dirigió el archivo secreto Oneg Shabbat en Varsovia", "Liberó el campo de Mauthausen con el ejército estadounidense"], "correcta": 0, "explicacion": "Ángel Sanz Briz salvó a más de 5000 judíos en Budapest y por eso figura entre los Justos entre las Naciones. La Conferencia de Wannsee la presidió Reinhard Heydrich."}, {"apartado": "4", "pregunta": "¿Qué ejército liberó los campos de Neuengamme y Bergen-Belsen a mediados de abril de 1945?", "opciones": ["El ejército soviético", "El ejército estadounidense", "El ejército británico", "El ejército francés"], "correcta": 2, "explicacion": "Neuengamme y Bergen-Belsen los liberó el ejército británico. El estadounidense liberó, por ejemplo, Buchenwald el 11 de abril de 1945, y el soviético, Majdanek y Auschwitz."}, {"apartado": "4", "pregunta": "¿En qué situación se encontraron los supervivientes tras la liberación de los campos?", "opciones": ["Volvieron enseguida a sus casas y recuperaron sus negocios", "Sin familia, sin hogar y con graves secuelas físicas y psicológicas", "Fueron nombrados jueces en los Juicios de Núremberg", "Recibieron la ciudadanía alemana con plenos derechos"], "correcta": 1, "explicacion": "La liberación no acabó con el sufrimiento: los supervivientes quedaron sin familia, sin hogar y con graves secuelas físicas y psicológicas. Las tropas aliadas descubrieron entonces la magnitud del horror."}, {"apartado": "4", "pregunta": "¿Qué concepto se definió por primera vez en el derecho internacional con los Juicios de Núremberg (1945–1946)?", "opciones": ["El de «crimen contra la humanidad»", "El de «obediencia debida»", "El de «súbdito del Reich»", "El de «reasentamiento»"], "correcta": 0, "explicacion": "Este tribunal militar internacional definió por primera vez el «crimen contra la humanidad». Más tarde, en 1948, la ONU aprobó la Convención contra el Genocidio."}, {"apartado": "4", "pregunta": "¿Por qué el 27 de enero es el Día Internacional de Conmemoración en Memoria de las Víctimas del Holocausto?", "opciones": ["Porque es el aniversario de la Conferencia de Wannsee", "Porque es el aniversario de la aprobación de la Convención contra el Genocidio", "Porque es el aniversario del final de los Juicios de Núremberg", "Porque es el aniversario de la liberación de Auschwitz"], "correcta": 3, "explicacion": "El 27 de enero recuerda la liberación de Auschwitz por el Ejército Rojo en 1945. Ese día se recuerda a las víctimas del Holocausto."}, {"apartado": "4", "pregunta": "¿Qué lección sobre la responsabilidad individual nos deja el estudio del Holocausto?", "opciones": ["Que quien cumple órdenes no tiene ninguna responsabilidad", "Que solo los dirigentes son responsables de las injusticias", "Que la obediencia ciega no exime de responsabilidad moral y que cada decisión individual cuenta", "Que el silencio ante la injusticia es siempre neutral"], "correcta": 2, "explicacion": "La obediencia ciega no exime de responsabilidad moral: cada decisión individual cuenta frente a la injusticia. Por eso es tan importante la memoria histórica."}, {"apartado": "actividades", "pregunta": "De estos hechos de la línea del tiempo, ¿cuál ocurrió primero?", "opciones": ["La Noche de los Cristales Rotos", "Las Leyes de Núremberg", "La Conferencia de Wannsee", "La liberación de Auschwitz"], "correcta": 1, "explicacion": "Las Leyes de Núremberg son de septiembre de 1935. Después llegaron la Noche de los Cristales Rotos (noviembre de 1938), Wannsee (enero de 1942) y la liberación de Auschwitz (enero de 1945)."}, {"apartado": "actividades", "pregunta": "¿Cuál es el orden cronológico correcto de estos tres hechos?", "opciones": ["Conferencia de Wannsee → Noche de los Cristales Rotos → liberación de Auschwitz", "Noche de los Cristales Rotos → liberación de Auschwitz → Conferencia de Wannsee", "Liberación de Auschwitz → Conferencia de Wannsee → Noche de los Cristales Rotos", "Noche de los Cristales Rotos → Conferencia de Wannsee → liberación de Auschwitz"], "correcta": 3, "explicacion": "Primero fue la Noche de los Cristales Rotos (9-10 de noviembre de 1938), luego la Conferencia de Wannsee (20 de enero de 1942) y, por último, la liberación de Auschwitz (27 de enero de 1945)."}, {"apartado": "actividades", "pregunta": "¿Entre qué dos hechos de la línea del tiempo se sitúa la creación del Gueto de Varsovia (fase 2)?", "opciones": ["Entre la Conferencia de Wannsee y la liberación de Auschwitz", "Entre las Leyes de Núremberg y la Noche de los Cristales Rotos", "Entre la Noche de los Cristales Rotos y la Conferencia de Wannsee", "Después de la liberación de Auschwitz"], "correcta": 2, "explicacion": "La creación del Gueto de Varsovia pertenece a la fase 2 (1939–1941): después de la Noche de los Cristales Rotos (noviembre de 1938) y antes de Wannsee (enero de 1942). No la confundas con el Levantamiento del Gueto de Varsovia (abril-mayo de 1943), que fue posterior a Wannsee."}, {"apartado": "actividades", "pregunta": "¿Qué diferencia había entre un campo de concentración y un campo de exterminio?", "opciones": ["Los de concentración estaban en Polonia y los de exterminio solo en Alemania", "Los de concentración servían para el encarcelamiento y los trabajos forzados extenuantes; los de exterminio eran fábricas de muerte creadas para asesinar nada más llegar", "Los de concentración eran para prisioneros de guerra y los de exterminio para opositores políticos", "Los de concentración tenían cámaras de gas y los de exterminio solo talleres de trabajo"], "correcta": 1, "explicacion": "En los campos de concentración se encarcelaba y se obligaba a trabajos forzados extenuantes, con altísima mortalidad. Los de exterminio se crearon para asesinar nada más llegar, tras la selección en el andén, en cámaras de gas con Zyklon B."}, {"apartado": "actividades", "pregunta": "¿Qué pareja de ejemplos es correcta: primero un campo de concentración y después uno de exterminio?", "opciones": ["Treblinka y Dachau", "Auschwitz-Birkenau y Mauthausen", "Dachau y Treblinka", "Sobibor y Buchenwald"], "correcta": 2, "explicacion": "Dachau, Buchenwald y Mauthausen fueron campos de concentración. Chelmno, Belzec, Sobibor, Treblinka, Majdanek y Auschwitz-Birkenau fueron campos de exterminio."}], "recursos": [{"apartado": "1", "tipo": "web", "titulo": "Holocausto", "fuente": "Wikipedia, la enciclopedia libre (bibliografía del material)", "url": "https://es.wikipedia.org/wiki/Holocausto", "idioma": "es", "duracion": "", "descripcion": "Artículo enciclopédico muy extenso, citado en la bibliografía del tema. Sus secciones «Terminología», «Orígenes históricos e ideológicos del Holocausto» y «Las víctimas» sirven para ampliar la definición y el contexto. Es muy largo: conviene leer solo las secciones indicadas.", "pregunta_guia": "Lee la sección «Terminología». ¿Qué palabras se usan para nombrar este genocidio y por qué algunas personas prefieren el término Shoá?", "acceso": "Página cargada con curl (HTTP 200), texto completo sin registro. Incluye fotografías de archivo de los campos, algunas duras: se recomienda que el docente indique las secciones que hay que leer.", "verificado": true}, {"apartado": "1", "tipo": "web", "titulo": "¿A cuántas personas asesinaron los nazis?", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution", "idioma": "es", "duracion": "", "descripcion": "Artículo con un recuadro de «Hechos clave» y tablas que explican cómo se calcula el número de víctimas del Holocausto y de otros grupos perseguidos por el régimen nazi, y de qué tipo de fuentes salen esas cifras.", "pregunta_guia": "Busca en el artículo qué grupos de víctimas aparecen además de la población judía. ¿Coinciden con los que nombra el libro?", "acceso": "Página cargada con curl (HTTP 200), texto completo en español visible sin registro ni pago. Pertenece a la Enciclopedia del Holocausto del USHMM citada en la bibliografía (www.ushmm.org/es/holocaust-encyclopedia redirige a encyclopedia.ushmm.org/es).", "verificado": true}, {"apartado": "1", "tipo": "web", "titulo": "El genocidio de los roma europeos (gitanos), 1939–1945", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/genocide-of-european-roma-gypsies-1939-1945", "idioma": "es", "duracion": "", "descripcion": "Artículo sobre la persecución del pueblo gitano (roma y sinti) durante el nazismo, con una galería de fotografías de época. Sirve para ampliar el Porrajmos que menciona el libro.", "pregunta_guia": "Según el artículo, ¿en qué se parecía y en qué se diferenciaba la persecución del pueblo gitano de la que sufrió la población judía?", "acceso": "HTTP 200 tras varios intentos (el servidor dio errores 504 intermitentes). Texto completo en español sin registro. La galería incluye una fotografía de una víctima de experimentos médicos: conviene que el docente la revise antes.", "verificado": true}, {"apartado": "1", "tipo": "web", "titulo": "Programa de eutanasia y Aktion T4", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/euthanasia-program", "idioma": "es", "duracion": "", "descripcion": "Artículo con «Hechos clave» que explica qué fue el programa nazi de «eutanasia» contra personas con discapacidad, por qué los nazis usaron esa palabra y cómo se organizó.", "pregunta_guia": "El artículo explica que «eutanasia» fue un término engañoso. ¿Qué significa la palabra y qué ocultaba en realidad en el lenguaje nazi?", "acceso": "Página cargada con curl (HTTP 200) tras un primer intento con error 504. Texto completo en español sin registro ni pago.", "verificado": true}, {"apartado": "2", "tipo": "web", "titulo": "Las leyes raciales de Nuremberg", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/the-nuremberg-race-laws", "idioma": "es", "duracion": "", "descripcion": "Artículo organizado en preguntas («¿En qué consistieron…?», «¿Por qué promulgaron los nazis…?») sobre las dos leyes de 1935, con una galería de documentos y fotografías de la época.", "pregunta_guia": "Busca en el artículo los nombres de las dos leyes. ¿Qué derechos perdieron las personas judías con cada una de ellas?", "acceso": "Página cargada con curl (HTTP 200), texto completo en español visible sin registro ni pago.", "verificado": true}, {"apartado": "2", "tipo": "web", "titulo": "La noche de los cristales rotos (Kristallnacht)", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/kristallnacht", "idioma": "es", "duracion": "", "descripcion": "Artículo extenso con «Hechos clave» sobre el pogromo de noviembre de 1938: quién participó, qué se destruyó y qué medidas tomó el régimen después.", "pregunta_guia": "Compara las cifras de sinagogas y de hombres detenidos que da el artículo con las del libro. ¿Coinciden? ¿Por qué crees que los historiadores pueden dar cifras distintas?", "acceso": "Página cargada con curl (HTTP 200), texto completo en español visible sin registro ni pago.", "verificado": true}, {"apartado": "2", "tipo": "web", "titulo": "Varsovia", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/warsaw", "idioma": "es", "duracion": "", "descripcion": "Artículo con «Hechos clave» sobre la comunidad judía de Varsovia y la creación y vida del gueto: el hacinamiento, el hambre, el consejo judío (Judenrat) y las deportaciones.", "pregunta_guia": "Busca en el artículo cómo era la vida diaria en el gueto. ¿Qué problemas describe que también aparecen en el diario de Dawid Sierakowiak?", "acceso": "Página cargada con curl (HTTP 200), texto completo en español visible sin registro ni pago.", "verificado": true}, {"apartado": "2", "tipo": "web", "titulo": "Auschwitz", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/auschwitz", "idioma": "es", "duracion": "", "descripcion": "Artículo con «Hechos clave», mapa animado y apartados sobre los tres campos que formaban el complejo de Auschwitz y su papel en la «Solución Final».", "pregunta_guia": "Según el artículo, ¿qué diferencia hay entre Auschwitz I, Auschwitz II (Birkenau) y Auschwitz III? Relaciónalo con la diferencia entre campo de concentración y campo de exterminio del libro.", "acceso": "Página cargada con curl (HTTP 200), texto completo en español visible sin registro ni pago.", "verificado": true}, {"apartado": "3", "tipo": "web", "titulo": "Colaboración", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/collaboration", "idioma": "es", "duracion": "", "descripcion": "Artículo breve sobre los motivos por los que gobiernos, grupos y personas de distintos países colaboraron con los nazis en la persecución de los judíos, con ejemplos de varios países europeos.", "pregunta_guia": "¿Qué motivos de colaboración señala el artículo al principio? Busca qué dice de los tres países que nombra el libro: Francia de Vichy, Hungría y Croacia.", "acceso": "Página cargada con curl (HTTP 200), texto completo en español visible sin registro ni pago.", "verificado": true}, {"apartado": "3", "tipo": "web", "titulo": "La resistencia judía", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/jewish-resistance", "idioma": "es", "duracion": "", "descripcion": "Artículo breve que repasa las distintas formas de resistencia judía: la armada en guetos y campos, la huida a los bosques con los partisanos y la resistencia no armada.", "pregunta_guia": "Haz una lista de las formas de resistencia que aparecen en el artículo y clasifícalas en armadas y no armadas.", "acceso": "Página cargada con curl (HTTP 200), texto completo en español visible sin registro ni pago.", "verificado": true}, {"apartado": "3", "tipo": "web", "titulo": "Resistencia espiritual en los ghettos", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/spiritual-resistance-in-the-ghettos", "idioma": "es", "duracion": "", "descripcion": "Artículo dividido en tres apartados («Cultura y educación», «Documentación de la vida de la comunidad» y «Actividades religiosas»). En el segundo se explica el archivo secreto Oneg Shabbat del gueto de Varsovia.", "pregunta_guia": "¿Qué entiende el artículo por «resistencia espiritual»? ¿Por qué crees que guardar documentos en secreto, como hizo el archivo Oneg Shabbat, era una forma de resistir?", "acceso": "Página cargada con curl (HTTP 200), texto completo en español visible sin registro ni pago.", "verificado": true}, {"apartado": "3", "tipo": "web", "titulo": "El rescate", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/rescue", "idioma": "es", "duracion": "", "descripcion": "Artículo breve con ejemplos de rescate en distintos países: operaciones colectivas, organizaciones clandestinas, familias e instituciones que escondieron a judíos y personas como Oskar Schindler.", "pregunta_guia": "Elige dos ejemplos de rescate del artículo, uno colectivo y otro individual. ¿Qué arriesgaban las personas que ayudaron?", "acceso": "Página cargada con curl (HTTP 200), texto completo en español visible sin registro ni pago.", "verificado": true}, {"apartado": "4", "tipo": "web", "titulo": "La liberación de los campos nazis", "fuente": "Enciclopedia del Holocausto, United States Holocaust Memorial Museum (USHMM)", "url": "https://encyclopedia.ushmm.org/content/es/article/liberation-of-nazi-camps", "idioma": "es", "duracion": "", "descripcion": "Artículo con un mapa de la liberación de los principales campos (1944-1945) que explica qué ejército llegó a cada campo y qué encontraron los soldados. Incluye galerías de fotos, película histórica y testimonios.", "pregunta_guia": "Usa el mapa del artículo para comprobar qué ejército liberó cada campo. ¿Coincide con la lista del libro?", "acceso": "Página cargada con curl (HTTP 200), texto completo en español sin registro. Las galerías de fotos y la película histórica muestran escenas muy duras de la liberación: se recomienda trabajar solo el texto y el mapa.", "verificado": true}, {"apartado": "4", "tipo": "video", "titulo": "Los JUICIOS de NÚREMBERG", "fuente": "Academia Play (YouTube)", "url": "https://www.youtube.com/watch?v=wouBXK4cLfs", "idioma": "es", "duracion": "17:48", "descripcion": "Vídeo divulgativo con narración y animaciones sobre el tribunal internacional que juzgó a los dirigentes nazis: cómo se organizó, a quién se juzgó y qué se decidió.", "pregunta_guia": "Mientras ves el vídeo, anota de qué tipos de crímenes se acusó a los dirigentes nazis. ¿Cuál de ellos destaca el libro como novedad en el derecho internacional?", "acceso": "oEmbed de YouTube devuelve título y canal (HTTP 200); duración tomada de los resultados de búsqueda de YouTube. Vídeo público. No se ha podido revisar imagen por imagen: puede incluir imágenes de archivo de los campos, así que conviene que el docente lo vea antes.", "verificado": true}, {"apartado": "4", "tipo": "web", "titulo": "Día Internacional de Conmemoración en memoria de las víctimas del Holocausto (27 de enero)", "fuente": "Naciones Unidas", "url": "https://www.un.org/es/observances/commemoration-holocaust-victims-day", "idioma": "es", "duracion": "", "descripcion": "Página oficial de la ONU sobre el 27 de enero: por qué se eligió esa fecha, qué resolución lo creó, cómo se celebra cada año y enlaces a recursos educativos.", "pregunta_guia": "Según la página, ¿por qué se eligió el 27 de enero? ¿Para qué dice la ONU que sirve recordar el Holocausto hoy?", "acceso": "Página cargada con curl (HTTP 200), texto completo en español sin registro.", "verificado": true}, {"apartado": "4", "tipo": "web", "titulo": "Declaración del Gobierno con motivo del Día de homenaje a todas las víctimas del nazismo en España", "fuente": "La Moncloa, Gobierno de España", "url": "https://www.lamoncloa.gob.es/consejodeministros/Paginas/enlaces/050520-enlace-nazismo.aspx", "idioma": "es", "duracion": "", "descripcion": "Texto oficial del Gobierno de España (2020) sobre el día de homenaje del 5 de mayo a los españoles deportados a Mauthausen y a otros campos. Explica por qué se eligió esa fecha y nombra los campos a los que fueron deportados.", "pregunta_guia": "¿Por qué el Gobierno eligió el 5 de mayo para este homenaje? Compara esta fecha con la del 27 de enero: ¿qué tienen en común?", "acceso": "Página cargada con curl (HTTP 200), texto completo sin registro.", "verificado": true}, {"apartado": "actividades", "tipo": "web", "titulo": "Ángel Sanz Briz. El Ángel de Budapest", "fuente": "Embajada de España en Hungría, Ministerio de Asuntos Exteriores, Unión Europea y Cooperación", "url": "https://www.exteriores.gob.es/Embajadas/budapest/es/Embajada/Paginas/%C3%81ngel-Sanz-Briz.aspx", "idioma": "es", "duracion": "", "descripcion": "Micrositio de la Embajada de España en Budapest sobre el diplomático: su llegada a Budapest, cómo usó pasaportes y salvoconductos, las «Casas Protegidas» y los homenajes. Enlaza a su currículum, testimonios, una «Ruta Sanz Briz» y un folleto informativo.", "pregunta_guia": "Para tu investigación: ¿en qué norma se apoyó Sanz Briz para dar documentos a los judíos? ¿Cuántas personas dice la página que salvó? Compáralo con el libro.", "acceso": "Página cargada con curl (HTTP 200), texto completo sin registro.", "verificado": true}, {"apartado": "actividades", "tipo": "video", "titulo": "Españoles en Mauthausen", "fuente": "UNED Documentos (YouTube)", "url": "https://www.youtube.com/watch?v=BpwhwmcJg-k", "idioma": "es", "duracion": "20:21", "descripcion": "Documental de la UNED sobre el exilio republicano español y su deportación al campo de Mauthausen. Útil para la investigación sobre los republicanos españoles.", "pregunta_guia": "Para tu investigación: anota cómo llegaron los republicanos españoles desde el exilio hasta Mauthausen y qué significado tiene hoy ese campo para el exilio español.", "acceso": "oEmbed de YouTube devuelve título y canal (HTTP 200); duración tomada de los resultados de búsqueda de YouTube. Vídeo público. No se ha podido revisar imagen por imagen: puede incluir imágenes de archivo del campo, así que conviene que el docente lo vea antes.", "verificado": true}], "fechaRecursos": "4/12/2026"};
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='unidad-'+DATA.id;
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const AP=DATA.apartados;
+const apOf=id=>AP.find(a=>a.id===id)||{id:id},lab=id=>{const a=apOf(id);return a.esp?(a.abrev||'★'):a.id},apName=id=>{const a=apOf(id);return a.esp?a.corto:'Apartado '+a.id};
+
+/* progreso */
+const drawProg=()=>{$('#prog').innerHTML=AP.map(a=>{const s=store['q'+a.id]||0;return `<a href="#ap${a.id}" title="${esc(apName(a.id))}: ${s}/5"><span class="bar"><i style="height:${s/5*100}%"></i></span>${esc(lab(a.id))}</a>`}).join('')};
+drawProg();
+
+/* navegación */
+$('#nav').innerHTML=AP.map(a=>`<a href="#ap${a.id}">${a.esp?'':a.id+'. '}${esc(a.corto)}</a>`).join('')+'<a href="#repaso">Repaso</a><a href="#glos">Glosario</a>';
+const secs=$$('section.ap'),links=$$('#nav a');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+
+/* línea del tiempo */
+{const T=DATA.timeline,a0=T.desde,a1=T.hasta,pos=y=>(y-a0)/(a1-a0)*100;
+let h=`<h2>${esc(T.titulo)}</h2>`;
+T.carriles.forEach((c,ci)=>{h+=`<div class="lane"><b>${esc(c.nombre)}</b><div class="track">`+c.eventos.map((e,ei)=>{const w=e.hasta?`width:calc(${pos(e.hasta)-pos(e.anio)}% + 11px);`:'';return `<button class="dot${e.hasta?' span':''}" style="left:${pos(e.anio)}%;${w}" data-c="${ci}" data-e="${ei}" aria-pressed="false" aria-label="${esc(e.fecha+': '+e.texto)}"></button>`}).join('')+`</div></div>`});
+h+=`<div class="years"><div></div><div>`+T.marcas.map(y=>`<span style="left:${pos(y)}%">${y}</span>`).join('')+`</div></div><p class="tlcap" id="tlcap">Toca un punto para ver qué pasó.</p>`;
+$('#tl').innerHTML=h;
+const layTL=()=>$$('#tl .track').forEach(tr=>{const W=tr.clientWidth,ds=$$('.dot',tr);if(!W)return;ds.forEach(d=>{d.style.top=''});const sz=ds[0]?ds[0].offsetWidth:22,rh=sz+6,ends=[];
+ds.map(d=>{const x=parseFloat(d.style.left)/100*W,L=d.classList.contains('span')?x:x-sz/2;return {d,L,R:L+d.offsetWidth}}).sort((a,b)=>a.L-b.L).forEach(o=>{let r=ends.findIndex(e=>o.L>=e+3);if(r<0){r=ends.length;ends.push(0)}ends[r]=o.R;o.r=r});
+const n=ends.length;tr.style.height=n>1?(n*rh+12)+'px':'';
+ds.map(d=>{const x=parseFloat(d.style.left)/100*W,L=d.classList.contains('span')?x:x-sz/2;return {d,L,R:L+d.offsetWidth}}).sort((a,b)=>a.L-b.L).reduce((e,o)=>{let r=e.findIndex(v=>o.L>=v+3);if(r<0){r=e.length;e.push(0)}e[r]=o.R;if(n>1)o.d.style.top=(6+r*rh+sz/2)+'px';return e},[])});
+layTL();let tlT;addEventListener('resize',()=>{clearTimeout(tlT);tlT=setTimeout(layTL,150)});
+$('#tl').addEventListener('click',ev=>{const d=ev.target.closest('.dot');if(!d)return;$$('#tl .dot').forEach(x=>x.setAttribute('aria-pressed','false'));d.setAttribute('aria-pressed','true');const c=T.carriles[d.dataset.c],e=c.eventos[d.dataset.e];$('#tlcap').innerHTML=`<strong>${esc(e.fecha)} · ${esc(c.nombre)}.</strong> ${esc(e.texto)} <a href="#ap${e.ap}">Ir a: ${esc(apName(e.ap))}</a>`});}
+
+/* glosario */
+const G={};DATA.glosario.forEach(t=>G[t.termino.toLowerCase()]=t);
+const pop=$('#pop');
+const showPop=(btn,t)=>{$('.tag',pop).className='tag '+(t.origen==='fuente'?'f':'a');$('.tag',pop).textContent=t.origen==='fuente'?'Del libro':'Ampliación';$('h5',pop).textContent=t.termino;$('p',pop).textContent=t.definicion;pop.hidden=false;const r=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;let x=Math.min(Math.max(16,r.left-pw/2),innerWidth-pw-16),y=r.bottom+8;if(y+ph>innerHeight-8)y=Math.max(8,r.top-ph-8);pop.style.left=x+'px';pop.style.top=y+'px';$('.x',pop).focus({preventScroll:true})};
+document.addEventListener('click',ev=>{const b=ev.target.closest('.g');if(b){const t=G[b.dataset.t.toLowerCase()];if(t)showPop(b,t);return}if(!ev.target.closest('#pop'))pop.hidden=true});
+$('.x',pop).onclick=()=>pop.hidden=true;
+addEventListener('keydown',e=>{if(e.key==='Escape')pop.hidden=true});
+addEventListener('scroll',()=>{pop.hidden=true},{passive:true});
+const drawGl=q=>{q=(q||'').toLowerCase();$('#gl').innerHTML=DATA.glosario.slice().sort((a,b)=>a.termino.localeCompare(b.termino,'es')).filter(t=>!q||t.termino.toLowerCase().includes(q)||t.definicion.toLowerCase().includes(q)).map(t=>`<div class="it"><dt>${esc(t.termino)} <span class="tag ${t.origen==='fuente'?'f':'a'}">${t.origen==='fuente'?'Del libro':'Ampliación'}</span></dt><dd>${esc(t.definicion)}</dd></div>`).join('')||'<p>No hay ningún término con esa búsqueda.</p>'};
+drawGl();$('#gq').addEventListener('input',e=>drawGl(e.target.value));
+
+/* cuestionario */
+const quiz=(el,qs,onDone,title)=>{let n=0,ans=0;
+el.innerHTML=`<h4>${esc(title)}</h4><p class="hint">Elige una respuesta: verás al momento si es correcta y por qué.</p>`+qs.map((q,i)=>{const ord=shuffle(q.opciones.map((o,k)=>k));return `<div class="q" data-i="${i}"><p class="qt">${i+1}. ${esc(q.pregunta)}${q.apartado&&title.startsWith('Repaso')?` <span class="tag f">${esc(apOf(q.apartado).esp?apOf(q.apartado).corto:'Apdo. '+q.apartado)}</span>`:''}</p><div class="opts">`+ord.map(k=>`<button class="opt" data-k="${k}">${esc(q.opciones[k])}</button>`).join('')+`</div></div>`}).join('')+`<div class="row"><span class="score" aria-live="polite"></span><button class="btn" data-r>Volver a empezar</button></div>`;
+el.onclick=ev=>{const o=ev.target.closest('.opt');if(o){const box=o.closest('.q');if(box.dataset.done)return;box.dataset.done=1;const q=qs[box.dataset.i],k=+o.dataset.k,ok=k===q.correcta;ans++;if(ok)n++;$$('.opt',box).forEach(b=>{if(+b.dataset.k===q.correcta)b.classList.add('ok')});if(!ok)o.classList.add('ko');box.insertAdjacentHTML('beforeend',`<p class="fb ${ok?'ok':'ko'}"><strong>${ok?'¡Correcto!':'No es esa.'}</strong> ${esc(q.explicacion)}</p>`);$('.score',el).textContent=`${n} de ${ans} correctas`;if(ans===qs.length&&onDone)onDone(n)}
+if(ev.target.closest('[data-r]'))quiz(el,title.startsWith('Repaso')?shuffle(DATA.preguntas).slice(0,15):qs,onDone,title)};};
+$$('.w[data-w=quiz]').forEach(el=>{const id=el.dataset.ap;quiz(el,DATA.preguntas.filter(q=>q.apartado===id),n=>{store['q'+id]=Math.max(store['q'+id]||0,n);save();drawProg()},`¿Lo tienes claro? ${apName(id)}`)});
+quiz($('#repasoq'),shuffle(DATA.preguntas).slice(0,15),null,'Repaso: 15 preguntas de todo el módulo');
+
+/* recursos */
+const TY={web:'Web',video:'Vídeo',podcast:'Podcast',mapa:'Mapa','archivo-imagenes':'Imágenes'};
+$$('.w[data-w=recursos]').forEach(el=>{const rs=DATA.recursos.filter(r=>r.apartado===el.dataset.ap);if(!rs.length){el.remove();return}
+el.innerHTML=`<h4>Para saber más</h4><p class="ext">Recursos externos de acceso libre que amplían lo que has estudiado. Lo que entra en el examen es el contenido del apartado. Enlaces comprobados el ${esc(DATA.fechaRecursos)}.</p><div class="res">`+rs.map(r=>`<article class="rc"><span class="ty">${TY[r.tipo]||esc(r.tipo)}</span><h5><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titulo)}</a></h5><div class="meta">${esc(r.fuente)}${r.duracion?' · '+esc(r.duracion):''}${r.idioma!=='es'?' · en '+({en:'inglés',ru:'ruso'}[r.idioma]||esc(r.idioma)):''}</div><div>${esc(r.descripcion)}</div><div class="pg"><strong>Pregunta guía:</strong> ${esc(r.pregunta_guia)}</div></article>`).join('')+`</div>`});
+
+/* mapas 1919-1939 */
+$$('.w[data-w=mapas]').forEach(el=>{const M=DATA.mapas;
+el.innerHTML=`<h4>Europa en 1919 y en 1939</h4><p class="hint">Mueve el control para pasar de un mapa a otro. Son los mapas de tu libro.</p><div class="cmp"><img src="${M.img1919}" alt="Regímenes políticos europeos en 1919"><div class="ov"><img src="${M.img1939}" alt="Regímenes políticos europeos en 1939"></div><div class="hd"><b>1919 <i>◀</i><i>▶</i> 1939</b></div><span class="lb l19" style="left:8px">◀ 1919</span><span class="lb l39" style="right:8px">1939 ▶</span></div><div class="cmpbar"><button class="btn" data-v="100">Ver 1919</button><input type="range" min="0" max="100" value="50" aria-label="Comparar 1919 y 1939: a la izquierda 1919, a la derecha 1939"><button class="btn" data-v="0">Ver 1939</button></div><p class="cmpst" aria-live="polite"></p><div class="mq"></div>`;
+const top=$('.ov',el),hd=$('.hd',el),rg=$('input',el);
+const st=$('.cmpst',el),l19=$('.l19',el),l39=$('.l39',el);
+const set=v=>{v=+v;top.style.clipPath=`inset(0 0 0 ${v}%)`;hd.style.left=v+'%';l19.style.opacity=v<12?0:1;l39.style.opacity=v>88?0:1;st.innerHTML=v>=97?'Estás viendo el mapa de <b>1919</b>.':v<=3?'Estás viendo el mapa de <b>1939</b>.':'A la izquierda de la línea roja, <b>1919</b>; a la derecha, <b>1939</b>.'};set(50);rg.oninput=()=>set(rg.value);
+$$('.cmpbar [data-v]',el).forEach(b=>b.onclick=()=>{rg.value=b.dataset.v;set(b.dataset.v)});
+const cmp=$('.cmp',el);let drag=false;const mv=e=>{const r=cmp.getBoundingClientRect();const v=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));rg.value=v;set(v)};
+cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('pointermove',e=>{if(drag)mv(e)});addEventListener('pointerup',()=>drag=false);
+const items=shuffle(M.paises.flatMap(p=>[['1919',p],['1939',p]])).slice(0,8);let i=0,ok=0;
+const ask=()=>{const mq=$('.mq',el);if(i>=items.length){mq.innerHTML=`<p class="score">${ok} de ${items.length}</p><p>${ok>=6?'¡Muy bien! Dominas los mapas.':'Vuelve a mirar los mapas con calma y repite.'}</p><button class="btn">Otra ronda</button>`;$('button',mq).onclick=()=>{i=0;ok=0;items.splice(0,8,...shuffle(M.paises.flatMap(p=>[['1919',p],['1939',p]])).slice(0,8));ask()};return}
+const [y,p]=items[i],ley=M.leyenda[y],sol=p[y];
+mq.innerHTML=`<p><strong>Modo examen ${i+1}/${items.length}:</strong> según el mapa de <strong>${y}</strong>, ¿qué régimen tenía <strong>${esc(p.pais)}</strong>?</p><div class="opts">`+ley.map(l=>`<button class="opt" data-v="${l.id}"><span class="sw" style="background:${l.color}"></span>${esc(l.nombre)}</button>`).join('')+`</div>`;
+$('.opts',mq).onclick=ev=>{const b=ev.target.closest('.opt');if(!b||mq.dataset.lock==='1')return;mq.dataset.lock='1';const good=b.dataset.v===sol;if(good)ok++;$$('.opt',mq).forEach(x=>{if(x.dataset.v===sol)x.classList.add('ok')});if(!good)b.classList.add('ko');rg.value=y==='1919'?100:0;set(rg.value);setTimeout(()=>{mq.dataset.lock='0';i++;ask()},1400)}};ask()});
+
+/* emparejar */
+const pairs=(el,cfg)=>{const L=cfg.pares;let sel=null,done=0;
+el.innerHTML=`<h4>${esc(cfg.titulo)}</h4><p class="hint">${esc(cfg.ayuda)}</p><div class="pairs"><div class="row" style="flex-direction:column;align-items:stretch">`+shuffle(L.map((p,i)=>i)).map(i=>`<button class="chip" data-a="${i}">${esc(L[i][0])}</button>`).join('')+`</div><div class="row" style="flex-direction:column;align-items:stretch">`+shuffle(L.map((p,i)=>i)).map(i=>`<button class="chip" data-b="${i}">${esc(L[i][1])}</button>`).join('')+`</div></div><p class="fb" hidden></p><div class="row" style="margin-top:10px"><button class="btn" data-r>Volver a empezar</button></div>`;
+el.onclick=ev=>{if(ev.target.closest('[data-r]'))return pairs(el,cfg);const c=ev.target.closest('.chip');if(!c||c.classList.contains('done'))return;
+if(c.dataset.a!==undefined){$$('[data-a]',el).forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;return}
+if(!sel){c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),300);return}
+if(sel.dataset.a===c.dataset.b){sel.classList.replace('sel','done');c.classList.add('done');sel=null;done++;if(done===L.length){const f=$('.fb',el);f.hidden=false;f.className='fb ok';f.textContent=cfg.fin}}else{c.classList.add('bad');sel.classList.add('bad');const s=sel;setTimeout(()=>{c.classList.remove('bad');s.classList.remove('bad')},300)}}};
+const PA=Object.assign({goebbels:DATA.goebbels,programa:DATA.programa},DATA.pares||{});
+Object.keys(PA).forEach(k=>{if(PA[k])$$('.w[data-w='+k+']').forEach(el=>pairs(el,PA[k]))});
+
+/* ordenar */
+$$('.w[data-w=ordena]').forEach(el=>{let ev0=DATA.ordena[el.dataset.ap];const OC=Array.isArray(ev0)?{}:ev0;if(!Array.isArray(ev0))ev0=ev0.eventos;let cur;
+const draw=(check)=>{el.innerHTML=`<h4>${esc(OC.titulo||'Ordena los acontecimientos')}</h4><p class="hint">${esc(OC.ayuda||'Usa las flechas para ponerlos en orden cronológico, del más antiguo al más reciente.')}</p><div class="ord"><ol>`+cur.map((k,i)=>{const e=ev0[k];const st=check?(k===i?'ok':'ko'):'';return `<li class="${st}"><span>${esc(e.texto)}${check?` <strong>(${esc(e.fecha)})</strong>`:''}</span><span class="mv"><button data-u="${i}" aria-label="Subir">▲</button><button data-d="${i}" aria-label="Bajar">▼</button></span></li>`}).join('')+`</ol></div><div class="row" style="margin-top:12px"><button class="btn pri" data-c>Comprobar</button><button class="btn" data-r>Desordenar</button></div>${check?`<p class="fb ${cur.every((k,i)=>k===i)?'ok':'ko'}">${cur.every((k,i)=>k===i)?'¡Orden perfecto!':'Hay algunos fuera de sitio (en rojo). Mira las fechas y vuelve a intentarlo.'}</p>`:''}`};
+const reset=()=>{do{cur=shuffle(ev0.map((e,i)=>i))}while(cur.every((k,i)=>k===i));draw(false)};reset();
+el.onclick=e=>{const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]');if(u&&+u.dataset.u>0){const i=+u.dataset.u;[cur[i-1],cur[i]]=[cur[i],cur[i-1]];draw(false)}if(d&&+d.dataset.d<cur.length-1){const i=+d.dataset.d;[cur[i+1],cur[i]]=[cur[i],cur[i+1]];draw(false)}if(e.target.closest('[data-c]'))draw(true);if(e.target.closest('[data-r]'))reset()}});
+
+/* clasificar en columnas */
+const clasif=(el,C)=>{let sel=null,placed={},ord=shuffle(C.items.map((x,i)=>i));
+const draw=()=>{const left=ord.filter(i=>placed[i]===undefined);
+el.innerHTML=`<h4>${esc(C.titulo)}</h4><p class="hint">Toca una tarjeta y después la columna donde va.</p><div class="pool">`+left.map(i=>`<button class="chip${sel===i?' sel':''}" data-i="${i}">${esc(C.items[i][0])}</button>`).join('')+(left.length?'':'<p class="fb ok" style="margin:0">¡Completado! Ya tienes tu tabla comparativa.</p>')+`</div><div class="cols">`+C.columnas.map((c,ci)=>`<div class="col${sel!==null?' hot':''}" data-c="${ci}" role="button" tabindex="0" aria-label="Columna ${esc(c)}"><h5>${esc(c)}</h5>`+C.items.map((it,i)=>placed[i]===ci?`<div class="chip done">${esc(it[0])}</div>`:'').join('')+`</div>`).join('')+`</div><p class="fb" hidden></p><div class="row" style="margin-top:10px"><button class="btn" data-r>Volver a empezar</button></div>`};
+draw();
+const put=ci=>{if(sel===null)return;const ok=C.items[sel][1]===ci;if(ok){placed[sel]=ci;sel=null;draw()}else{const f=$('.fb',el);f.hidden=false;f.className='fb ko';f.textContent=`«${C.items[sel][0]}» no va en ${C.columnas[ci]}. Prueba otra columna.`}};
+el.onclick=e=>{if(e.target.closest('[data-r]')){placed={};sel=null;ord=shuffle(ord);return draw()}const ch=e.target.closest('.pool .chip');if(ch){sel=+ch.dataset.i;return draw()}const col=e.target.closest('.col');if(col)put(+col.dataset.c)};
+el.onkeydown=e=>{const col=e.target.closest('.col');if(col&&(e.key==='Enter'||e.key===' ')){e.preventDefault();put(+col.dataset.c)}}};
+const CL=Object.assign(DATA.comparativa?{comparativa:DATA.comparativa}:{},DATA.clasifica||{});
+Object.keys(CL).forEach(k=>$$('.w[data-w='+k+']').forEach(el=>clasif(el,CL[k])));
+/* visor de mapas en pestañas */
+Object.keys(DATA.visor||{}).forEach(k=>$$('.w[data-w='+k+']').forEach(el=>{const V=DATA.visor[k];el.classList.add('visor');
+el.innerHTML=`<h4>${esc(V.titulo)}</h4><p class="hint">${esc(V.ayuda)}</p><div class="tabs" role="tablist">`+V.mapas.map((m,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${esc(m.etiqueta)}</button>`).join('')+`</div><figure><a target="_blank" rel="noopener"><img alt=""></a><figcaption></figcaption></figure>`;
+const show=i=>{const m=V.mapas[i];$('img',el).src=m.img;$('img',el).alt=m.alt;$('a',el).href=m.img;$('figcaption',el).textContent=m.pie;$$('.tabs button',el).forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i))};show(0);
+$('.tabs',el).onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)}}));
+
+
+/* galerías con visor ampliado */
+{let LB=null,LF=[],LI=0;
+const lbShow=()=>{const f=LF[LI];$('.lbimg',LB).src=f.img;$('.lbimg',LB).alt=f.alt;$('.lbcap',LB).textContent=f.pie;$('.lbn',LB).textContent=(LI+1)+' / '+LF.length};
+const openLb=(fs,i)=>{if(!LB){LB=document.createElement('dialog');LB.id='lb';LB.setAttribute('aria-label','Imagen ampliada');LB.innerHTML='<img class="lbimg" alt=""><p class="lbcap"></p><div class="lbbar"><span class="lbn"></span><button class="btn" data-p aria-label="Imagen anterior">←</button><button class="btn" data-n aria-label="Imagen siguiente">→</button><button class="btn pri" data-x>Cerrar</button></div>';document.body.appendChild(LB);
+LB.onclick=e=>{if(e.target===LB||e.target.closest('[data-x]'))LB.close();if(e.target.closest('[data-p]')){LI=(LI-1+LF.length)%LF.length;lbShow()}if(e.target.closest('[data-n]')){LI=(LI+1)%LF.length;lbShow()}};
+LB.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){LI=(LI-1+LF.length)%LF.length;lbShow()}if(e.key==='ArrowRight'){LI=(LI+1)%LF.length;lbShow()}})}
+LF=fs;LI=i;lbShow();LB.showModal()};
+Object.keys(DATA.galerias||{}).forEach(k=>$$('.w[data-w='+k+']').forEach(el=>{const G=DATA.galerias[k];
+el.innerHTML=`<h4>${esc(G.titulo)}</h4>${G.aviso?`<p class="aviso">${esc(G.aviso)}</p>`:''}<p class="hint">Toca una imagen para verla en grande con su explicación.</p><div class="gal">`+G.fotos.map((f,i)=>`<button class="gi" data-i="${i}" aria-label="Ampliar: ${esc(f.alt)}"><img src="${esc(f.img)}" alt="" loading="lazy"></button>`).join('')+`</div>`;
+el.onclick=e=>{const b=e.target.closest('.gi');if(b)openLb(G.fotos,+b.dataset.i)}}));}
+/* tarjetas */
+$('#cards').innerHTML=shuffle(DATA.glosario.filter(t=>t.origen==='fuente')).map(t=>`<button class="card" aria-expanded="false"><div class="t">${esc(t.termino)}</div><div class="d">${esc(t.definicion)}</div><div class="s">${esc(t.apartados.map(apName).join(' · '))}</div></button>`).join('');
+$('#cards').onclick=e=>{const c=e.target.closest('.card');if(c)c.setAttribute('aria-expanded',c.getAttribute('aria-expanded')==='true'?'false':'true')};
+}
+</script>
+
+<script src="../analitica.js" defer></script>
+</body>
+</html>
