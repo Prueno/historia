@@ -70,6 +70,9 @@ blockquote.doc{border-color:var(--soft);background:var(--panel)}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
 th{font-family:Archivo;font-size:15px;background:var(--panel)}
+.c-num{width:1%;white-space:nowrap;text-align:center;padding-left:6px;padding-right:6px}
+.c-corta{width:1%;white-space:nowrap}
+.c-media{width:10.5em;min-width:8em}
 .g{display:inline-grid;place-items:center;width:20px;height:20px;margin:0 2px;border-radius:50%;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font:700 12px/1 Archivo,sans-serif;cursor:pointer;vertical-align:2px;padding:0}
 .g:hover,.g:focus-visible{background:var(--blue);color:var(--bg);outline:none}
 #pop{position:fixed;z-index:20;max-width:min(360px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:16px}
@@ -163,7 +166,7 @@ figure.ret img{height:240px}
 .creditos li{margin-bottom:4px}
 @media(max-width:600px){.ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.ficha img,figure.ret img{height:150px}figure.ret{width:44%;margin-left:12px}}
 @media(max-width:700px){.top{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.pairs{grid-template-columns:1fr}.lane,.years{grid-template-columns:62px minmax(0,1fr)}.lane b{font-size:13px}.dot{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:2px}.dot.span{border-radius:8px}}
-@media(max-width:600px){.g{width:26px;height:26px;font-size:14px;vertical-align:1px}table{font-size:15px}th,td{padding:7px 6px}body{font-size:17px}.w{padding:14px}.chip,.opt{font-size:16px}}
+@media(max-width:600px){.c-media{width:7.5em;min-width:6.5em}.c-corta{white-space:normal;min-width:4.5em;max-width:7.5em}.g{width:26px;height:26px;font-size:14px;vertical-align:1px}table{font-size:15px}th,td{padding:7px 6px}body{font-size:17px}.w{padding:14px}.chip,.opt{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -210,46 +213,42 @@ figure.ret img{height:240px}
 <h3 id="las-6-señas-de-identidad-de-un-régimen-totalitario">Las 6 señas de identidad de un régimen totalitario</h3>
 <p>Si quieres reconocer un régimen totalitario, fíjate en estos seis rasgos:</p>
 <div class="scroll"><table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr class="header">
-<th>#</th>
+<th class="c-num">#</th>
 <th>Seña de identidad</th>
 <th>¿Qué significa?</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1</td>
+<td class="c-num">1</td>
 <td><strong>Partido único y líder carismático</strong> <button class="g" data-t="líder carismático" aria-label="Glosario: líder carismático">?</button></td>
 <td>Solo existe un partido, dirigido por un líder que lo controla todo en el Estado. Los demás partidos se prohíben y quien piensa diferente es perseguido <button class="g" data-t="disidencia" aria-label="Glosario: disidencia">?</button>.</td>
 </tr>
 <tr class="even">
-<td>2</td>
+<td class="c-num">2</td>
 <td><strong>Pocos derechos y libertades</strong></td>
 <td>Adiós a la libertad de expresión, de prensa, de asociación y de manifestación. No puedes decir lo que piensas, ni publicarlo, ni reunirte con otros para protestar.</td>
 </tr>
 <tr class="odd">
-<td>3</td>
+<td class="c-num">3</td>
 <td><strong>Nacionalismo exacerbado</strong> <button class="g" data-t="nacionalismo exacerbado" aria-label="Glosario: nacionalismo exacerbado">?</button></td>
 <td>La nación es lo primero, por encima de cada persona y de cualquier clase social. Se fomenta el rechazo al extranjero, que acabó convirtiéndose en la idea de «proteger la raza pura» frente a la «contaminación» de lo que viene de fuera.</td>
 </tr>
 <tr class="even">
-<td>4</td>
+<td class="c-num">4</td>
 <td><strong>Expansión territorial e intervencionismo económico</strong> <button class="g" data-t="intervencionismo económico" aria-label="Glosario: intervencionismo económico">?</button></td>
 <td>Fuera de sus fronteras, conquistar territorios para conseguir nuevos mercados y materias primas. Dentro, el Estado dirige la economía: nacionaliza empresas <button class="g" data-t="nacionalización" aria-label="Glosario: nacionalización">?</button>, aumenta las obras públicas y limita las importaciones para bajar el paro.</td>
 </tr>
 <tr class="odd">
-<td>5</td>
+<td class="c-num">5</td>
 <td><strong>Adoctrinamiento y terror</strong> <button class="g" data-t="adoctrinamiento" aria-label="Glosario: adoctrinamiento">?</button></td>
 <td>El régimen te dice qué pensar y, si no obedeces, usa la fuerza. El ejército, la policía y las milicias juveniles siembran el terror de forma sistemática, y para ello se desvía mucho dinero público.</td>
 </tr>
 <tr class="even">
-<td>6</td>
+<td class="c-num">6</td>
 <td><strong>Propaganda</strong> <button class="g" data-t="propaganda" aria-label="Glosario: propaganda">?</button></td>
 <td>La prensa, la radio y el cine (los «medios de masas» de la época) se ponen al servicio del régimen para ensalzar al líder, difundir sus símbolos y demonizar al enemigo.</td>
 </tr>
@@ -271,75 +270,71 @@ figure.ret img{height:240px}
 </blockquote>
 <h3 id="la-propaganda-en-los-totalitarismos">La propaganda en los totalitarismos</h3>
 <p>Hoy hay expertos que estudian qué mensajes nos hacen hacer clic, comprar o compartir. Los totalitarismos ya hacían algo parecido: necesitaban <strong>controlar la opinión pública</strong> <button class="g" data-t="opinión pública" aria-label="Glosario: opinión pública">?</button>, así que invirtieron muchísimo dinero y contaron con especialistas en dominar el comportamiento humano.</p>
-<figure class="ret"><img src="img/retrato-goebbels.jpg" alt="Retrato en blanco y negro de Joseph Goebbels con uniforme" loading="lazy"><figcaption><b>¿Quién?</b>Joseph Goebbels, ministro de Propaganda<small>Bundesarchiv · CC BY-SA 3.0 DE</small></figcaption></figure>
+<figure class="ret"><img alt="Retrato en blanco y negro de Joseph Goebbels con uniforme" loading="lazy" src="img/retrato-goebbels.jpg"/><figcaption><b>¿Quién?</b>Joseph Goebbels, ministro de Propaganda<small>Bundesarchiv · CC BY-SA 3.0 DE</small></figcaption></figure>
 <p>En Alemania, el ministro de propaganda <strong>Joseph Goebbels</strong> <button class="g" data-t="Joseph Goebbels" aria-label="Glosario: Joseph Goebbels">?</button> diseñó un plan con <strong>once principios</strong>. Léelos con atención: son la «receta» para manipular a una población entera.</p>
 <div class="scroll"><table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr class="header">
-<th>#</th>
-<th>Principio</th>
+<th class="c-num">#</th>
+<th class="c-corta">Principio</th>
 <th>Dicho de otra forma</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1</td>
-<td><strong>Adopta una idea</strong></td>
+<td class="c-num">1</td>
+<td class="c-corta"><strong>Adopta una idea</strong></td>
 <td>Elige un único símbolo y un único enemigo.</td>
 </tr>
 <tr class="even">
-<td>2</td>
-<td><strong>Método de contagio</strong></td>
+<td class="c-num">2</td>
+<td class="c-corta"><strong>Método de contagio</strong></td>
 <td>Mete a todos tus enemigos «en el mismo saco» que ese enemigo principal.</td>
 </tr>
 <tr class="odd">
-<td>3</td>
-<td><strong>Transposición</strong></td>
+<td class="c-num">3</td>
+<td class="c-corta"><strong>Transposición</strong></td>
 <td>Culpa al rival de tus propios errores o acúsalo de lo mismo.</td>
 </tr>
 <tr class="even">
-<td>4</td>
-<td><strong>Exageración</strong></td>
+<td class="c-num">4</td>
+<td class="c-corta"><strong>Exageración</strong></td>
 <td>Convierte un problema pequeño en una amenaza enorme.</td>
 </tr>
 <tr class="odd">
-<td>5</td>
-<td><strong>Vulgarización</strong></td>
+<td class="c-num">5</td>
+<td class="c-corta"><strong>Vulgarización</strong></td>
 <td>Mensajes simples que entienda todo el mundo: sin matices y repetidos una y otra vez.</td>
 </tr>
 <tr class="even">
-<td>6</td>
-<td><strong>Orquestación</strong></td>
+<td class="c-num">6</td>
+<td class="c-corta"><strong>Orquestación</strong></td>
 <td>Repite las mismas ideas desde distintos ángulos. Si una mentira se repite lo suficiente, acaba pareciendo verdad.</td>
 </tr>
 <tr class="odd">
-<td>7</td>
-<td><strong>Renovación</strong></td>
+<td class="c-num">7</td>
+<td class="c-corta"><strong>Renovación</strong></td>
 <td>No pares nunca: lanza acusaciones continuamente para que el enemigo no tenga tiempo de defenderse.</td>
 </tr>
 <tr class="even">
-<td>8</td>
-<td><strong>Verosimilitud</strong></td>
+<td class="c-num">8</td>
+<td class="c-corta"><strong>Verosimilitud</strong></td>
 <td>Esconde las mentiras entre noticias ciertas o da información sesgada <button class="g" data-t="información sesgada" aria-label="Glosario: información sesgada">?</button>.</td>
 </tr>
 <tr class="odd">
-<td>9</td>
-<td><strong>Silenciación</strong></td>
+<td class="c-num">9</td>
+<td class="c-corta"><strong>Silenciación</strong></td>
 <td>No digas nada bueno de tus rivales y, si sale una noticia mala sobre ti, calla.</td>
 </tr>
 <tr class="even">
-<td>10</td>
-<td><strong>Transfusión</strong></td>
+<td class="c-num">10</td>
+<td class="c-corta"><strong>Transfusión</strong></td>
 <td>Aprovecha los mitos, los prejuicios y los odios que ya existen en la gente.</td>
 </tr>
 <tr class="odd">
-<td>11</td>
-<td><strong>Unanimidad</strong></td>
+<td class="c-num">11</td>
+<td class="c-corta"><strong>Unanimidad</strong></td>
 <td>Haz creer que «todo el mundo piensa así».</td>
 </tr>
 </tbody>
@@ -351,10 +346,7 @@ figure.ret img{height:240px}
 <h3 id="los-apoyos-al-totalitarismo-en-europa">Los apoyos al totalitarismo en Europa</h3>
 <p>Seguramente te estés preguntando: ¿cómo es posible que alguien apoyara regímenes así? La respuesta es que los totalitarismos de derechas supieron atraer a grupos muy distintos, <strong>cada uno por sus propios motivos</strong>:</p>
 <div class="scroll"><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+
 <thead>
 <tr class="header">
 <th>¿Quiénes?</th>
@@ -390,7 +382,7 @@ figure.ret img{height:240px}
 </ul>
 </blockquote>
 <h3 id="un-vencedor-descontento">Un vencedor descontento</h3>
-<div class="ficha"><figure class="mapa"><img src="img/loc-italia.jpg" alt="Mapa de Europa en 1939 con Italia resaltada" loading="lazy"><figcaption><b>¿Dónde?</b>Italia en la Europa de 1939<small>A partir del mapa del libro</small></figcaption></figure><figure class=""><img src="img/retrato-mussolini.jpg" alt="Retrato en blanco y negro de Benito Mussolini con uniforme y los brazos cruzados" loading="lazy"><figcaption><b>¿Quién?</b>Benito Mussolini, il Duce<small>Wikimedia Commons · dominio público</small></figcaption></figure></div>
+<div class="ficha"><figure class="mapa"><img alt="Mapa de Europa en 1939 con Italia resaltada" loading="lazy" src="img/loc-italia.jpg"/><figcaption><b>¿Dónde?</b>Italia en la Europa de 1939<small>A partir del mapa del libro</small></figcaption></figure><figure class=""><img alt="Retrato en blanco y negro de Benito Mussolini con uniforme y los brazos cruzados" loading="lazy" src="img/retrato-mussolini.jpg"/><figcaption><b>¿Quién?</b>Benito Mussolini, il Duce<small>Wikimedia Commons · dominio público</small></figcaption></figure></div>
 <p>Aquí va un dato curioso: <strong>Italia fue el primer país europeo democrático que estableció un Gobierno totalitario</strong>. Y eso que había luchado en el <strong>bando vencedor</strong> de la Primera Guerra Mundial.</p>
 <p>¿Entonces qué salió mal? Tres cosas:</p>
 <ol type="1">
@@ -401,31 +393,28 @@ figure.ret img{height:240px}
 <h3 id="mussolini-entra-en-escena">Mussolini entra en escena</h3>
 <p>En ese clima de crispación aparece <strong>Benito Mussolini</strong>. Fíjate en cómo fue construyendo su poder paso a paso:</p>
 <div class="scroll"><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+
 <thead>
 <tr class="header">
-<th>Año</th>
+<th class="c-corta">Año</th>
 <th>¿Qué pasó?</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>1919</strong></td>
+<td class="c-corta"><strong>1919</strong></td>
 <td>Crea los <strong>fascios de combate</strong>, conocidos como <strong>camisas negras</strong> <button class="g" data-t="camisas negras" aria-label="Glosario: camisas negras">?</button>: un grupo paramilitar <button class="g" data-t="paramilitar" aria-label="Glosario: paramilitar">?</button> y ultranacionalista que atacaba a huelguistas, socialistas y comunistas, a quienes consideraba enemigos del Estado.</td>
 </tr>
 <tr class="even">
-<td><strong>1921</strong></td>
+<td class="c-corta"><strong>1921</strong></td>
 <td>Funda el <strong>Partido Nacional Fascista</strong> <button class="g" data-t="fascismo" aria-label="Glosario: fascismo">?</button>, que defendía la unidad del Estado frente al individualismo y el partido único como camino hacia la estabilidad. Enseguida consigue el apoyo de las clases medias y la alta burguesía <button class="g" data-t="burguesía" aria-label="Glosario: burguesía">?</button>, que veían en él la forma de restaurar el orden.</td>
 </tr>
 <tr class="odd">
-<td><strong>Agosto de 1922</strong></td>
+<td class="c-corta"><strong>Agosto de 1922</strong></td>
 <td>Los sindicatos convocan una <strong>huelga general</strong> <button class="g" data-t="huelga general" aria-label="Glosario: huelga general">?</button>. Militantes fascistas ocupan los puestos de los huelguistas y la hacen fracasar. Resultado: su popularidad se dispara.</td>
 </tr>
 <tr class="even">
-<td><strong>Octubre de 1922</strong></td>
+<td class="c-corta"><strong>Octubre de 1922</strong></td>
 <td><strong>Marcha sobre Roma</strong> <button class="g" data-t="Marcha sobre Roma" aria-label="Glosario: Marcha sobre Roma">?</button>: miles de camisas negras amenazan con tomar el Gobierno por la fuerza. El rey <strong>Víctor Manuel III</strong> cede y nombra a Mussolini presidente del Gobierno.</td>
 </tr>
 </tbody>
@@ -462,13 +451,10 @@ figure.ret img{height:240px}
 </ul>
 </blockquote>
 <h3 id="la-lucha-por-el-poder-trotski-contra-stalin">La lucha por el poder: Trotski contra Stalin</h3>
-<div class="ficha"><figure class="mapa"><img src="img/loc-urss.jpg" alt="Mapa de Europa en 1939 con la URSS resaltada" loading="lazy"><figcaption><b>¿Dónde?</b>La URSS en la Europa de 1939<small>A partir del mapa del libro</small></figcaption></figure><figure class=""><img src="img/retrato-stalin.jpg" alt="Retrato en blanco y negro de Iósif Stalin, con bigote, en 1941" loading="lazy"><figcaption><b>¿Quién?</b>Iósif Stalin en 1941<small>Margaret Bourke-White · dominio público</small></figcaption></figure></div>
+<div class="ficha"><figure class="mapa"><img alt="Mapa de Europa en 1939 con la URSS resaltada" loading="lazy" src="img/loc-urss.jpg"/><figcaption><b>¿Dónde?</b>La URSS en la Europa de 1939<small>A partir del mapa del libro</small></figcaption></figure><figure class=""><img alt="Retrato en blanco y negro de Iósif Stalin, con bigote, en 1941" loading="lazy" src="img/retrato-stalin.jpg"/><figcaption><b>¿Quién?</b>Iósif Stalin en 1941<small>Margaret Bourke-White · dominio público</small></figcaption></figure></div>
 <p>En <strong>1924</strong> muere <strong>Lenin</strong> <button class="g" data-t="Lenin" aria-label="Glosario: Lenin">?</button>. ¿Quién ocuparía su lugar? Dos candidatos con ideas muy distintas se disputan la sucesión:</p>
 <div class="scroll"><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+
 <thead>
 <tr class="header">
 <th><strong>Trotski</strong> <button class="g" data-t="Trotski" aria-label="Glosario: Trotski">?</button></th>
@@ -494,23 +480,20 @@ figure.ret img{height:240px}
 <p>Stalin quiso modernizar la agricultura <strong>colectivizando la tierra</strong> <button class="g" data-t="colectivización" aria-label="Glosario: colectivización">?</button>. Para ello ordenó <strong>expropiar a los kulaks</strong> <button class="g" data-t="kulak" aria-label="Glosario: kulak">?</button>, los campesinos adinerados que habían prosperado durante la NEP <button class="g" data-t="NEP" aria-label="Glosario: NEP">?</button>. ¿Y los que se negaron? <strong>Deportados a Siberia</strong>.</p>
 <p>Las tierras se organizaron en dos tipos de granjas:</p>
 <div class="scroll"><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+
 <thead>
 <tr class="header">
-<th><strong>Sovjós</strong> <button class="g" data-t="sovjós" aria-label="Glosario: sovjós">?</button></th>
+<th class="c-media"><strong>Sovjós</strong> <button class="g" data-t="sovjós" aria-label="Glosario: sovjós">?</button></th>
 <th><strong>Koljós</strong> <button class="g" data-t="koljós" aria-label="Glosario: koljós">?</button></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Propiedad del <strong>Estado</strong>.</td>
+<td class="c-media">Propiedad del <strong>Estado</strong>.</td>
 <td>Propiedad <strong>colectiva</strong>.</td>
 </tr>
 <tr class="even">
-<td>Los campesinos eran <strong>asalariados</strong>.</td>
+<td class="c-media">Los campesinos eran <strong>asalariados</strong>.</td>
 <td>A cada campesino le correspondía <strong>una parte de la cosecha</strong>.</td>
 </tr>
 </tbody>
@@ -527,10 +510,7 @@ figure.ret img{height:240px}
 <h3 id="la-política-estalinista">La política estalinista</h3>
 <p>La URSS de Stalin tenía dos caras:</p>
 <div class="scroll"><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+
 <thead>
 <tr class="header">
 <th>😊 La cara amable</th>
@@ -564,7 +544,7 @@ figure.ret img{height:240px}
 </ul>
 </blockquote>
 <h3 id="una-democracia-con-demasiados-problemas">Una democracia con demasiados problemas</h3>
-<div class="ficha"><figure class="mapa"><img src="img/loc-alemania.jpg" alt="Mapa de Europa en 1939 con Alemania, incluida Austria, resaltada" loading="lazy"><figcaption><b>¿Dónde?</b>Alemania en la Europa de 1939<small>A partir del mapa del libro</small></figcaption></figure><figure class=""><img src="img/retrato-hitler.jpg" alt="Retrato en blanco y negro de Adolf Hitler con uniforme, hacia 1938" loading="lazy"><figcaption><b>¿Quién?</b>Adolf Hitler hacia 1938<small>Bundesarchiv · CC BY-SA 3.0 DE</small></figcaption></figure></div>
+<div class="ficha"><figure class="mapa"><img alt="Mapa de Europa en 1939 con Alemania, incluida Austria, resaltada" loading="lazy" src="img/loc-alemania.jpg"/><figcaption><b>¿Dónde?</b>Alemania en la Europa de 1939<small>A partir del mapa del libro</small></figcaption></figure><figure class=""><img alt="Retrato en blanco y negro de Adolf Hitler con uniforme, hacia 1938" loading="lazy" src="img/retrato-hitler.jpg"/><figcaption><b>¿Quién?</b>Adolf Hitler hacia 1938<small>Bundesarchiv · CC BY-SA 3.0 DE</small></figcaption></figure></div>
 <p>Tras la Primera Guerra Mundial, el káiser <strong>Guillermo II</strong> abdicó y Alemania se convirtió en una democracia: la <strong>República de Weimar</strong> <button class="g" data-t="República de Weimar" aria-label="Glosario: República de Weimar">?</button>. Pero empezó con una mochila muy pesada:</p>
 <ul>
 <li>🏚️ Reconstruir las ciudades.</li>
@@ -583,10 +563,7 @@ figure.ret img{height:240px}
 </ul>
 <p>El partido tenía también su propia «fuerza de choque»:</p>
 <div class="scroll"><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+
 <thead>
 <tr class="header">
 <th><strong>SA</strong> (Sección de Asalto) <button class="g" data-t="SA" aria-label="Glosario: SA">?</button></th>
@@ -604,31 +581,28 @@ figure.ret img{height:240px}
 <h3 id="el-ascenso-del-nazismo-al-poder">El ascenso del nazismo al poder</h3>
 <p>Sigue la cuenta atrás de cómo Hitler destruyó la democracia alemana:</p>
 <div class="scroll"><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+
 <thead>
 <tr class="header">
-<th>Fecha</th>
+<th class="c-media">Fecha</th>
 <th>¿Qué pasó?</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Tras las elecciones de 1930</strong></td>
+<td class="c-media"><strong>Tras las elecciones de 1930</strong></td>
 <td>Las elecciones hunden el sistema democrático. Crecen la extrema derecha, la extrema izquierda y los monárquicos antidemocráticos, y los partidos democráticos no logran formar un Gobierno estable. Ante la crisis y los rumores de golpe de Estado, el presidente <strong>Hindenburg</strong> nombra <strong>canciller</strong> <button class="g" data-t="canciller" aria-label="Glosario: canciller">?</button> a Hitler.</td>
 </tr>
 <tr class="even">
-<td><strong>Febrero de 1933</strong></td>
+<td class="c-media"><strong>Febrero de 1933</strong></td>
 <td>Se incendia el <strong>Reichstag</strong> <button class="g" data-t="Reichstag" aria-label="Glosario: Reichstag">?</button> (el Parlamento). Hitler culpa a los comunistas y aprueba una ley que le da <strong>plenos poderes</strong>. Declara el <strong>Estado de emergencia</strong>, suspende libertades y derechos y prohíbe todos los partidos menos el NSDAP.</td>
 </tr>
 <tr class="odd">
-<td><strong>30 de junio – 1 de julio de 1934</strong></td>
+<td class="c-media"><strong>30 de junio – 1 de julio de 1934</strong></td>
 <td><strong>Noche de los cuchillos largos</strong> <button class="g" data-t="Noche de los cuchillos largos" aria-label="Glosario: Noche de los cuchillos largos">?</button>. La SA (¡con cuatro millones de miembros!) y su jefe, <strong>Ernst Röhm</strong>, actuaban por su cuenta y eso era una amenaza para Hitler. La Gestapo y las SS asesinan a más de cien personas y encarcelan a miles.</td>
 </tr>
 <tr class="even">
-<td><strong>2 de agosto de 1934</strong></td>
+<td class="c-media"><strong>2 de agosto de 1934</strong></td>
 <td>Muere Hindenburg. Hitler une en su persona los cargos de presidente y canciller con el título de <strong><em>Führer</em></strong> <button class="g" data-t="Führer" aria-label="Glosario: Führer">?</button>. <strong>Comienza el Tercer Reich</strong> <button class="g" data-t="Tercer Reich" aria-label="Glosario: Tercer Reich">?</button>.</td>
 </tr>
 </tbody>
@@ -646,25 +620,20 @@ figure.ret img{height:240px}
 <h4 id="expansionismo">🗺️ Expansionismo</h4>
 <p>Quería recuperar los territorios perdidos en Versalles y crear un <strong>Imperio alemán en Europa</strong>. Fíjate en el orden:</p>
 <div class="scroll"><table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr class="header">
-<th>1935</th>
-<th>1936</th>
-<th>1938</th>
+<th class="c-corta">1935</th>
+<th class="c-corta">1936</th>
+<th class="c-media">1938</th>
 <th>1939</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Región del <strong>Sarre</strong></td>
-<td>Región de <strong>Renania</strong></td>
-<td><strong>Sudetes</strong> checos y <strong>Austria</strong></td>
+<td class="c-corta">Región del <strong>Sarre</strong></td>
+<td class="c-corta">Región de <strong>Renania</strong></td>
+<td class="c-media"><strong>Sudetes</strong> checos y <strong>Austria</strong></td>
 <td><strong>Polonia</strong> → comienza la <strong>Segunda Guerra Mundial</strong></td>
 </tr>
 </tbody>
@@ -706,36 +675,32 @@ figure.ret img{height:240px}
 </blockquote>
 <h3 id="pero-también-diferencias">…pero también diferencias</h3>
 <div class="scroll"><table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr class="header">
-<th></th>
+<th class="c-corta"></th>
 <th><strong>Estalinismo (URSS)</strong></th>
 <th><strong>Nazismo (Alemania)</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Llegada al poder</strong></td>
+<td class="c-corta"><strong>Llegada al poder</strong></td>
 <td>Stalin llegó a la dirección del partido tras su lucha con Trotski, pero dentro de un sistema ya organizado: el soviético, nacido de una revolución anterior que acabó con el sistema establecido.</td>
 <td>Llegó al poder <strong>por vía electoral</strong>, aprovechando la organización del sistema democrático.</td>
 </tr>
 <tr class="even">
-<td><strong>Economía intervenida</strong></td>
+<td class="c-corta"><strong>Economía intervenida</strong></td>
 <td>Basada en el <strong>comunismo</strong> y la <strong>colectivización</strong>.</td>
 <td>Basada en el <strong>capitalismo</strong> <button class="g" data-t="capitalismo" aria-label="Glosario: capitalismo">?</button>, con el apoyo de las clases altas y la burguesía.</td>
 </tr>
 <tr class="odd">
-<td><strong>Figura del líder</strong></td>
+<td class="c-corta"><strong>Figura del líder</strong></td>
 <td>Stalin se apoyaba en el <strong>aparato del partido</strong> para mantener su posición.</td>
 <td>Hitler (igual que Mussolini en Italia) tenía tanto <strong>carisma</strong> que él mismo era la base del partido.</td>
 </tr>
 <tr class="even">
-<td><strong>Violencia</strong></td>
+<td class="c-corta"><strong>Violencia</strong></td>
 <td><strong>Cualquier ciudadano</strong> podía ser considerado enemigo en cualquier momento, según las decisiones políticas y económicas.</td>
 <td>La persecución interior se dirigió contra los <strong>no arios</strong>, a quienes no consideraban parte de la sociedad (judíos, gitanos, homosexuales, discapacitados…). La población considerada alemana no fue perseguida, salvo la oposición declarada, que era minoritaria.</td>
 </tr>
@@ -746,7 +711,7 @@ figure.ret img{height:240px}
 </blockquote>
 <div class="w" data-w="comparativa"></div>
 <h3 id="una-reflexión-sobre-los-totalitarismos">Una reflexión sobre los totalitarismos</h3>
-<figure class="ret"><img src="img/retrato-arendt.jpg" alt="Fotografía en blanco y negro de Hannah Arendt sonriendo, sentada" loading="lazy"><figcaption><b>¿Quién?</b>Hannah Arendt en 1958<small>Barbara Niggl Radloff · CC BY-SA 4.0</small></figcaption></figure>
+<figure class="ret"><img alt="Fotografía en blanco y negro de Hannah Arendt sonriendo, sentada" loading="lazy" src="img/retrato-arendt.jpg"/><figcaption><b>¿Quién?</b>Hannah Arendt en 1958<small>Barbara Niggl Radloff · CC BY-SA 4.0</small></figcaption></figure>
 <p>El concepto de <strong>totalitarismo</strong> nació en los <strong>años 20</strong> del siglo pasado y desde entonces lo han estudiado muchos historiadores e intelectuales, como la filósofa <strong>Hannah Arendt</strong> <button class="g" data-t="Hannah Arendt" aria-label="Glosario: Hannah Arendt">?</button>.</p>
 <p>En su libro <em>Los orígenes del totalitarismo</em>, Arendt señala varias ideas que te ayudarán a entender mejor estos regímenes:</p>
 <ul>
