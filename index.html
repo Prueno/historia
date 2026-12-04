@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Grandes conflictos de la primera mitad del siglo XX</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171b);--ink:light-dark(#1b1f24,#e9ebee);--soft:light-dark(#5a6270,#a5adba);--line:light-dark(#dfe2e6,#2c3239);--panel:light-dark(#f4f5f7,#1c2026);--red:light-dark(#b3261e,#ff7a6e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.kicker{color:var(--red);font-weight:700;font-size:15px;margin:0 0 6px}
+h1{font:800 clamp(34px,6vw,58px)/1.05 Archivo,sans-serif;letter-spacing:-.015em;margin:0;max-width:18ch}
+.lead{color:var(--soft);max-width:60ch;margin:12px 0 0}
+.temas{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:32px}
+.tema{display:flex;flex-direction:column;gap:8px;padding:22px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);color:inherit;text-decoration:none;min-height:220px}
+a.tema:hover,a.tema:focus-visible{border-color:var(--red);outline:none}
+.tema .n{font:700 14px Archivo,sans-serif;color:var(--red)}
+.tema h2{font:800 26px/1.1 Archivo,sans-serif;margin:0}
+.tema p{margin:0;color:var(--soft)}
+.tema .ir{margin-top:auto;font-weight:600}
+.tema.off{opacity:.55}
+footer{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<p class="kicker">Geografía e Historia · 4.º ESO</p>
+<h1>Grandes conflictos de la primera mitad del siglo XX</h1>
+<p class="lead">Tres temas interactivos para estudiar y repasar: cómo nacieron los totalitarismos, cómo se desarrolló la Segunda Guerra Mundial y qué fue el Holocausto.</p>
+<div class="temas"><a class="tema" href="totalitarismos/index.html"><span class="n">Tema 1</span><h2>Totalitarismos</h2><p>Fascismo italiano, estalinismo y nazismo: cómo cayeron las democracias europeas entre 1919 y 1939.</p><span class="ir">Empezar →</span></a><a class="tema" href="segunda-guerra-mundial/index.html"><span class="n">Tema 2</span><h2>La Segunda Guerra Mundial</h2><p>Causas, bandos, desarrollo del conflicto, la vida durante la guerra, sus consecuencias y la organización de la paz.</p><span class="ir">Empezar →</span></a><div class="tema off"><span class="n">Tema 3 · próximamente</span><h2>El Holocausto (Shoá)</h2><p>Persecución, exterminio sistemático y memoria histórica en la Europa nazi (1933-1945).</p></div></div>
+</div></main>
+<footer class="band"><div class="wrap">Versión interactiva basada en el libro de texto del alumnado. La referencia para el examen es el contenido de cada tema.</div></footer>
+</body>
+</html>
