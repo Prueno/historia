@@ -116,8 +116,8 @@ blockquote .w{margin:12px 0 4px}
 .cmp .ov img{width:100%}
 .cmp .hd{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--red)}
 .cmp .hd b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:var(--red);color:#fff;font:700 14px Archivo,sans-serif;padding:7px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}.cmp .hd b i{font-style:normal;font-size:11px;opacity:.85}
-.cmp .lb{position:absolute;top:8px;background:var(--ink);color:var(--bg);font:700 15px Archivo;padding:4px 10px;border-radius:6px;transition:opacity .2s;pointer-events:none}
-.cmpbar{display:flex;gap:10px;align-items:center;margin-top:10px}.cmpbar input{flex:1}.cmpbar .btn{white-space:nowrap}.cmpst{margin:6px 0 0;font-size:15px;color:var(--soft);text-align:center}.cmpst b{color:var(--ink)}
+.cmp .lb{position:absolute;bottom:8px;background:var(--ink);color:var(--bg);font:700 15px Archivo;padding:4px 10px;border-radius:6px;transition:opacity .2s;pointer-events:none}
+.cmpbar{display:flex;gap:10px;align-items:center;margin-top:10px}.cmpbar input{flex:1}.cmpbar .btn{white-space:nowrap}.w .cmpst{max-width:none;margin:8px auto 0;font-size:15px;color:var(--soft);text-align:center}.cmpst b{color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .mq{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
@@ -828,7 +828,7 @@ el.innerHTML=`<h4>Para saber más</h4><p class="ext">Recursos externos de acceso
 
 /* mapas 1919-1939 */
 $$('.w[data-w=mapas]').forEach(el=>{const M=DATA.mapas;
-el.innerHTML=`<h4>Europa en 1919 y en 1939</h4><p class="hint">Mueve el control para pasar de un mapa a otro. Son los mapas de tu libro.</p><div class="cmp"><img src="${M.img1919}" alt="Regímenes políticos europeos en 1919"><div class="ov"><img src="${M.img1939}" alt="Regímenes políticos europeos en 1939"></div><div class="hd"><b>1919 <i>◀</i><i>▶</i> 1939</b></div><span class="lb l19" style="left:8px">◀ 1919</span><span class="lb l39" style="right:8px">1939 ▶</span></div><div class="cmpbar"><button class="btn" data-v="100">Ver 1919</button><input type="range" min="0" max="100" value="50" aria-label="Comparar 1919 y 1939: a la izquierda 1919, a la derecha 1939"><button class="btn" data-v="0">Ver 1939</button></div><p class="cmpst" aria-live="polite"></p><div class="mq"></div>`;
+el.innerHTML=`<h4>Europa en 1919 y en 1939</h4><p class="hint">Mueve el control para pasar de un mapa a otro. Son los mapas de tu libro.</p><div class="cmp"><img src="${M.img1919}" alt="Regímenes políticos europeos en 1919"><div class="ov"><img src="${M.img1939}" alt="Regímenes políticos europeos en 1939"></div><div class="hd"><b>1919 <i>◀</i><i>▶</i> 1939</b></div><span class="lb l19" style="left:8px">1919</span><span class="lb l39" style="right:8px">1939</span></div><div class="cmpbar"><button class="btn" data-v="100">Ver 1919</button><input type="range" min="0" max="100" value="50" aria-label="Comparar 1919 y 1939: a la izquierda 1919, a la derecha 1939"><button class="btn" data-v="0">Ver 1939</button></div><p class="cmpst" aria-live="polite"></p><div class="mq"></div>`;
 const top=$('.ov',el),hd=$('.hd',el),rg=$('input',el);
 const st=$('.cmpst',el),l19=$('.l19',el),l39=$('.l39',el);
 const set=v=>{v=+v;top.style.clipPath=`inset(0 0 0 ${v}%)`;hd.style.left=v+'%';l19.style.opacity=v<12?0:1;l39.style.opacity=v>88?0:1;st.innerHTML=v>=97?'Estás viendo el mapa de <b>1919</b>.':v<=3?'Estás viendo el mapa de <b>1939</b>.':'A la izquierda de la línea roja, <b>1919</b>; a la derecha, <b>1939</b>.'};set(50);rg.oninput=()=>set(rg.value);
