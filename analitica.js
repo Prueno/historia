@@ -4,7 +4,7 @@
 //    https://TU-CODIGO.goatcounter.com/count
 // 3. Guarda este archivo y súbelo al servidor (reemplazando el anterior). No hay que tocar nada más.
 // Mientras la dirección esté vacía, no se envía ningún dato.
-var GOATCOUNTER = "";
+var GOATCOUNTER = "https://historia-ww2.goatcounter.com/count";
 
 if (GOATCOUNTER) {
   var s = document.createElement("script");
